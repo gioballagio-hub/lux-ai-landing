@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Marchio AIXUM (prima stava in index.html): nero #0a0a0a, oro #D4AF37 → #F9A602, Montserrat e Inter */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0a0a0a;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+.font-display { font-family: 'Montserrat', sans-serif; }
+/* Grafica sobria (scelta dell'11/12): un oro solo e pieno, niente vetro né aloni */
+.gold-gradient { background-color: #D4AF37; }
+.gold-gradient:hover { background-color: #E0BD4C; }
+.gold-text-gradient { color: #D4AF37; }
+.gold-border { border: 1px solid rgba(212, 175, 55, 0.35); }
+.gold-glow:hover { box-shadow: none; }
+.glass-card { background-color: #121212; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+/* Testo da leggere: grigio chiaro ben contrastato sul nero */
+.testo {
+  color: #c9c9c9;
+  line-height: 1.7;
+}
+
+/* Apertura: le domande dei clienti che galleggiano */
+@keyframes entra {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes galleggia {
+  0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate(var(--dx, 6px), var(--dy, -14px)) rotate(calc(var(--r, 0deg) * -1)); }
+}
+.domanda {
+  animation: entra 1.2s ease both, galleggia var(--t, 9s) ease-in-out infinite;
+  animation-delay: var(--d, 0s), var(--d, 0s);
+}
+
+/* Fascia dei processi che scorre */
+@keyframes scorri {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.fascia {
+  animation: scorri 45s linear infinite;
+}
+.fascia-box:hover .fascia {
+  animation-play-state: paused;
+}
+
+/* Linee che scorrono nel groviglio: il flusso delle richieste */
+@keyframes flusso { to { stroke-dashoffset: -20; } }
+.flusso { stroke-dasharray: 5 5; animation: flusso 1.2s linear infinite; }
+
+/* Chi ha chiesto di ridurre le animazioni vede tutto fermo */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .domanda, .fascia, .flusso { animation: none; }
+  .mappa *, .groviglio *, .caos * { transition: none !important; }
+}
