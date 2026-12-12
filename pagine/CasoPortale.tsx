@@ -1,6 +1,6 @@
 import React from 'react';
 import { Play, ArrowLeft, Search, Scissors, FlaskConical, Hammer, Tags, Megaphone, PackageCheck, Users } from 'lucide-react';
-import { Contatore, Intestazione, PulsanteChiamata } from '../components/comuni';
+import { Contatore, Fila, InFila, Intestazione, PulsanteChiamata } from '../components/comuni';
 import { GrigliaNumeri, NUMERI_CASO, VoceNumero } from '../sezioni/Caso';
 import PrimaDopo from '../components/PrimaDopo';
 import Pilastri from '../components/Pilastri';
@@ -56,16 +56,16 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
         <ol className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
           {/* linea tratteggiata che unisce i passi (sul computer) */}
           <span className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] border-t border-dashed border-[#D4AF37]/40" aria-hidden="true" />
-          {PASSI.map((p, i) => (
-            <li key={p.titolo} className="relative text-center">
-              <span className="relative mx-auto mb-6 w-16 h-16 rounded-full border border-[#D4AF37]/60 bg-[#0e0e0e] flex items-center justify-center">
+          <Fila passo={600}>{(prenota) => PASSI.map((p, i) => (
+            <InFila key={p.titolo} as="li" prenota={prenota} className="relative text-center">
+              <span className="onda mx-auto mb-6 w-16 h-16 rounded-full border border-[#D4AF37]/60 bg-[#0e0e0e] flex items-center justify-center">
                 <p.icona size={26} className="text-[#D4AF37]" />
                 <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#D4AF37] text-black text-xs font-bold flex items-center justify-center">{i + 1}</span>
               </span>
               <h3 className="font-display font-bold text-xl mb-2">{p.titolo}</h3>
               <p className="testo max-w-[17rem] mx-auto">{p.testo}</p>
-            </li>
-          ))}
+            </InFila>
+          ))}</Fila>
         </ol>
 
         <Intestazione titolo="Siamo partiti dalla vendita." sotto="Lo stesso programma si sta allargando al magazzino e alla logistica, un pezzo alla volta." />
@@ -73,15 +73,15 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
 
         <Intestazione titolo="Cosa fa il portale." />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {COSE_DEL_PORTALE.map((c) => (
-            <div key={c.titolo} className="p-7 rounded-2xl border border-white/10 bg-[#111] hover:border-[#D4AF37]/40 transition-colors">
+          <Fila passo={200}>{(prenota) => COSE_DEL_PORTALE.map((c) => (
+            <InFila key={c.titolo} prenota={prenota} className="p-7 rounded-2xl border border-white/10 bg-[#111] hover:border-[#D4AF37]/40 transition-colors">
               <span className="mb-5 w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center">
                 <c.icona size={24} className="text-[#D4AF37]" />
               </span>
               <h3 className="font-display font-bold text-xl mb-3">{c.titolo}</h3>
               <p className="testo">{c.testo}</p>
-            </div>
-          ))}
+            </InFila>
+          ))}</Fila>
         </div>
       </div>
     </section>
@@ -96,14 +96,16 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
     <section id="caso-persone" className="py-24 md:py-32 px-6 border-t border-white/5">
       <Intestazione titolo="Chi lo usa ogni giorno." sotto="Un programma serve se le persone lo usano volentieri." />
       <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
-        <div className="p-8 rounded-2xl border border-white/10 bg-[#111]">
+        <Fila passo={250}>{(prenota) => (<>
+        <InFila prenota={prenota} className="p-8 rounded-2xl border border-white/10 bg-[#111]">
           <h3 className="font-display font-bold text-2xl mb-3">Il team</h3>
           <p className="testo text-lg">L'ha usato da subito, perché le schermate sono semplici e pulite. Tutti i suggerimenti delle persone sono stati ascoltati, e il portale è cresciuto con loro.</p>
-        </div>
-        <div className="p-8 rounded-2xl border border-white/10 bg-[#111]">
+        </InFila>
+        <InFila prenota={prenota} className="p-8 rounded-2xl border border-white/10 bg-[#111]">
           <h3 className="font-display font-bold text-2xl mb-3">I clienti</h3>
           <p className="testo text-lg">Vedono che i loro suggerimenti vengono presi in considerazione, e che il servizio migliora anche grazie a loro.</p>
-        </div>
+        </InFila>
+        </>)}</Fila>
       </div>
     </section>
 

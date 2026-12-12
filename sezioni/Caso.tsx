@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Contatore, Intestazione, PulsanteChiamata, riduciMovimento, useInVista } from '../components/comuni';
+import { Contatore, Fila, InFila, Intestazione, PulsanteChiamata, useInVista } from '../components/comuni';
 import Groviglio from '../components/Groviglio';
 import Tappe from '../components/Tappe';
 import { Users, MessageSquareHeart } from 'lucide-react';
@@ -10,10 +10,9 @@ import { Users, MessageSquareHeart } from 'lucide-react';
 export const ResiAZero: React.FC = () => {
   const [ref, visto] = useInVista<HTMLSpanElement>(0.5);
   const [n, setN] = useState(0);
-  useEffect(() => { if (!riduciMovimento()) setN(3); }, []);
+  useEffect(() => { setN(3); }, []);
   useEffect(() => {
     if (!visto) return;
-    if (riduciMovimento()) { setN(0); return; }
     let attuale = 3;
     const id = setInterval(() => { attuale -= 1; setN(attuale); if (attuale <= 0) clearInterval(id); }, 450);
     return () => clearInterval(id);
@@ -64,18 +63,18 @@ const Caso: React.FC = () => (
 
       {/* Chi lo usa: il team e i clienti (racconto di Giovanni dell'11/12) */}
       <div className="grid md:grid-cols-2 gap-6 mt-20 max-w-5xl mx-auto">
-        {[
+        <Fila passo={250}>{(prenota) => [
           { icona: Users, titolo: 'Il team l\'ha usato da subito.', testo: 'Schermate semplici e pulite. Tutti i suggerimenti delle persone sono stati ascoltati, e il programma è cresciuto con loro.' },
           { icona: MessageSquareHeart, titolo: 'I clienti vedono che contano.', testo: 'I loro suggerimenti vengono presi in considerazione, e il servizio migliora anche grazie a loro.' },
         ].map((c) => (
-          <div key={c.titolo} className="p-8 rounded-2xl border border-white/10 bg-[#111] flex gap-5">
+          <InFila key={c.titolo} prenota={prenota} className="p-8 rounded-2xl border border-white/10 bg-[#111] flex gap-5">
             <span className="shrink-0 w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center"><c.icona size={24} className="text-[#D4AF37]" /></span>
             <div>
               <h3 className="font-display font-bold text-xl mb-2">{c.titolo}</h3>
               <p className="testo">{c.testo}</p>
             </div>
-          </div>
-        ))}
+          </InFila>
+        ))}</Fila>
       </div>
 
       {/* Il programma si allarga: dalla vendita al magazzino e alla logistica */}

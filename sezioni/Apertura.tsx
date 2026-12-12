@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Play, Check } from 'lucide-react';
-import { PulsanteChiamata, riduciMovimento } from '../components/comuni';
+import { PulsanteChiamata } from '../components/comuni';
 
 // Le domande che i clienti fanno ogni giorno galleggiano intorno al titolo; una alla volta trovano la risposta del portale.
 // «quando»: da quale larghezza di schermo si vede (sul telefono solo due, ai lati del titolo solo sugli schermi larghi)
@@ -19,7 +19,6 @@ const CLASSE_QUANDO: Record<Quando, string> = { sempre: 'inline-block', md: 'hid
 function useRispostaAttiva() {
   const [attiva, setAttiva] = useState(-1);
   useEffect(() => {
-    if (riduciMovimento()) return;
     const md = window.matchMedia('(min-width: 768px)').matches;
     const xl = window.matchMedia('(min-width: 1280px)').matches;
     const giro = DOMANDE.map((d, i) => (d.quando === 'sempre' || (d.quando === 'md' && md) || (d.quando === 'xl' && xl) ? i : -1)).filter((i) => i >= 0);
