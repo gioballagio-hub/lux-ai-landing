@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ShoppingCart } from 'lucide-react';
 
 // «Prima/dopo da trascinare»: una maniglia d'oro sposta il confine tra il prima e il portale.
@@ -53,14 +53,51 @@ const Dopo: React.FC = () => (
 
 const PrimaDopo: React.FC = () => {
   const [confine, setConfine] = useState(50);
+  const riquadro = useRef<HTMLDivElement>(null);
+  // Dove è partito il dito e se il gesto è già deciso: 'x' sposta il confine, 'y' è lo scorrimento della pagina
+  const gesto = useRef<{ x: number; y: number; verso: '' | 'x' | 'y' } | null>(null);
+  const portaA = (x: number) => {
+    const r = riquadro.current?.getBoundingClientRect();
+    if (r && r.width > 0) setConfine(Math.min(100, Math.max(0, ((x - r.left) / r.width) * 100)));
+  };
+  // Si trascina da qualunque punto, col mouse o col dito. Con il dito il confine si muove solo se il gesto va più
+  // in orizzontale che in verticale (o con un tocco secco); in verticale la pagina scorre (touch-pan-y).
+  const giu = (e: React.PointerEvent<HTMLDivElement>) => {
+    const mouse = e.pointerType === 'mouse';
+    gesto.current = { x: e.clientX, y: e.clientY, verso: mouse ? 'x' : '' };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    if (mouse) portaA(e.clientX);
+  };
+  const muovi = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = gesto.current;
+    if (!g) return;
+    if (!g.verso) {
+      const dx = Math.abs(e.clientX - g.x), dy = Math.abs(e.clientY - g.y);
+      if (dx < 6 && dy < 6) return;
+      g.verso = dx > dy ? 'x' : 'y';
+    }
+    if (g.verso === 'x') portaA(e.clientX);
+  };
+  const su = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (gesto.current && gesto.current.verso !== 'y') portaA(e.clientX);
+    gesto.current = null;
+  };
+  const annulla = () => { gesto.current = null; };
   return (
     <div>
-      <div className="relative h-[26rem] md:h-[24rem] rounded-xl overflow-hidden border border-white/15 select-none">
+      <div
+        ref={riquadro}
+        onPointerDown={giu}
+        onPointerMove={muovi}
+        onPointerUp={su}
+        onPointerCancel={annulla}
+        className="relative h-[26rem] md:h-[24rem] rounded-xl overflow-hidden border border-white/15 select-none touch-pan-y cursor-ew-resize"
+      >
         <Dopo />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - confine}% 0 0)` }}>
           <Prima />
         </div>
-        {/* Il cursore vero (mouse, dito, tastiera) è un input range trasparente sopra tutto */}
+        {/* Per la tastiera e i lettori di schermo resta un input range invisibile; mouse e dito li gestisce il riquadro */}
         <input
           type="range"
           min={0}
@@ -68,7 +105,7 @@ const PrimaDopo: React.FC = () => {
           value={confine}
           onChange={(e) => setConfine(Number(e.target.value))}
           aria-label="Sposta il confine tra prima e con il portale"
-          className="peer absolute inset-0 z-10 w-full h-full opacity-0 cursor-ew-resize"
+          className="peer absolute inset-0 z-10 w-full h-full opacity-0 pointer-events-none"
         />
         <div className="absolute top-0 bottom-0 w-0.5 bg-[#D4AF37] pointer-events-none peer-focus-visible:[&>span]:ring-4 peer-focus-visible:[&>span]:ring-white" style={{ left: `${confine}%` }}>
           <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-1/2 w-10 h-10 rounded-full bg-[#D4AF37] text-black font-bold flex items-center justify-center shadow-lg">⇆</span>

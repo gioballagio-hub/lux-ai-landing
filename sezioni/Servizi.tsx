@@ -1,5 +1,5 @@
 import React from 'react';
-import { Intestazione } from '../components/comuni';
+import { InFila, Intestazione, useFila } from '../components/comuni';
 
 // Un servizio principale e quattro intorno. Offerta descritta in modo generico (scelta dell'11/12).
 const ALTRI = [
@@ -21,7 +21,9 @@ const ALTRI = [
   },
 ];
 
-const Servizi: React.FC = () => (
+const Servizi: React.FC = () => {
+  const prenota = useFila(200);
+  return (
   <section id="servizi" className="py-24 md:py-32 px-6 border-t border-white/5">
     <div className="max-w-7xl mx-auto">
       <Intestazione
@@ -29,21 +31,22 @@ const Servizi: React.FC = () => (
         sotto="Programmi su misura, e quello che serve per arrivarci. Ogni servizio si può chiedere anche da solo."
       />
 
-      <div className="p-8 md:p-10 rounded-2xl border border-[#D4AF37]/40 bg-[#111] text-center mb-6">
+      <InFila prenota={prenota} className="p-8 md:p-10 rounded-2xl border border-[#D4AF37]/40 bg-[#111] text-center mb-6">
         <h3 className="font-display font-bold text-2xl md:text-3xl mb-3">Portali e programmi su misura</h3>
         <p className="testo text-lg max-w-2xl mx-auto">Portali per clienti e rivenditori. Ordini, magazzino, spedizioni. Costruiti sul tuo processo.</p>
-      </div>
+      </InFila>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {ALTRI.map((s) => (
-          <div key={s.titolo} className="p-7 rounded-2xl border border-white/10 bg-[#111]">
+          <InFila key={s.titolo} prenota={prenota} className="p-7 rounded-2xl border border-white/10 bg-[#111]">
             <h3 className="font-display font-bold text-xl mb-3">{s.titolo}</h3>
             <p className="testo">{s.testo}</p>
-          </div>
+          </InFila>
         ))}
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default Servizi;

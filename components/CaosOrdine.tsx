@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { riduciMovimento, useInVista } from './comuni';
+import { useInVista } from './comuni';
 
 // «Dal caos all'ordine» (idea di Giovanni dell'11/12): una rete di informazioni aggrovigliata, dove il processo è
 // mescolato a Excel, post-it e messaggi, diventa una sequenza ordinata di passaggi numerati.
 // Esempio generico a scopo illustrativo.
 
-const PASSI = ['Cliente', 'Ordine', 'Listino', 'Disponibilità', 'Conferma', 'Preparazione', 'Spedizione', 'Fattura'];
+const PASSI = ['Cliente', 'Listino', 'Disponibilità', 'Conferma', 'Ordine', 'Preparazione', 'Spedizione', 'Fattura'];
 const RUMORE = ['Excel', 'Post-it', 'WhatsApp', 'Mail', 'Telefono', 'Lo sa solo lui'];
 
 // posizioni nel caos, da 0 a 1 (prima i passi, poi il rumore)
@@ -18,6 +18,10 @@ const FILI_CAOS: [number, number][] = [
   [0, 12], [0, 11], [0, 10], [1, 8], [1, 12], [1, 13], [2, 9], [2, 6], [2, 11], [3, 10], [3, 13], [3, 5],
   [4, 8], [4, 12], [4, 6], [5, 9], [5, 11], [6, 10], [6, 13], [7, 8], [7, 10], [7, 3], [1, 6], [2, 12], [9, 12], [0, 4],
 ];
+
+// Con il programma i pallini, già in fila, si accendono uno al secondo; la freccia verso il successivo si disegna
+// appena prima che si accenda (secondi dal passaggio all'ordine)
+const accende = (i: number) => 1.2 + i;
 
 type Disposizione = { vb: string; caos: (i: number) => [number, number]; ordine: (i: number) => [number, number]; verticale: boolean };
 
@@ -48,7 +52,7 @@ const CaosOrdine: React.FC = () => {
 
   // Quando compare passa da sola all'ordine, una volta; l'interruttore la fa rivedere
   useEffect(() => {
-    if (!visto || toccato || riduciMovimento()) return;
+    if (!visto || toccato) return;
     const id = setTimeout(() => setOrdine(true), 2200);
     return () => clearTimeout(id);
   }, [visto, toccato]);
@@ -99,7 +103,7 @@ const CaosOrdine: React.FC = () => {
                 x1={a[0]} y1={a[1]} x2={a[2]} y2={a[3]}
                 stroke="#D4AF37" strokeWidth={2.5} markerEnd="url(#punta-caos)"
                 pathLength={1} strokeDasharray={1}
-                style={{ strokeDashoffset: ordine ? 0 : 1, opacity: ordine ? 1 : 0, transition: `stroke-dashoffset 0.5s ease ${0.9 + k * 0.18}s, opacity 0.2s ease ${ordine ? 0.9 + k * 0.18 : 0}s` }}
+                style={{ strokeDashoffset: ordine ? 0 : 1, opacity: ordine ? 1 : 0, transition: `stroke-dashoffset 0.5s ease ${accende(k) + 0.45}s, opacity 0.2s ease ${ordine ? accende(k) + 0.45 : 0}s` }}
               />
             );
           })}
@@ -110,26 +114,38 @@ const CaosOrdine: React.FC = () => {
             const [x, y] = pos(i);
             const visibile = passo || !ordine;
             const etichettaSotto = !(ordine && d.verticale);
+            const inFila = ordine && passo;
+            // ritardo dell'accensione di questo pallino (le classi «accendi…» sono in index.css)
+            const ritardo = { animationDelay: `${accende(i)}s` };
             return (
               <g key={nome} style={{ transform: `translate(${x}px, ${y}px)`, opacity: visibile ? 1 : 0, transition: `transform 1s ease ${passo ? i * 0.05 : 0}s, opacity 0.6s ease` }}>
+                {inFila && (
+                  <>
+                    <circle r={23} fill="none" stroke="#D4AF37" strokeOpacity={0.35} strokeWidth={1} className="accendi-anello" style={ritardo} />
+                    <circle r={18} fill="none" stroke="#D4AF37" strokeWidth={2} className="accendi-onda" style={ritardo} />
+                  </>
+                )}
                 <circle
-                  r={ordine && passo ? 18 : passo ? 10 : 8}
-                  fill={ordine && passo ? '#D4AF37' : passo ? '#2a2a2a' : '#1a1a1a'}
-                  stroke={ordine && passo ? '#D4AF37' : passo ? '#8a8a8a' : '#4a4a4a'}
+                  r={inFila ? 18 : passo ? 10 : 8}
+                  fill={inFila ? '#D4AF37' : passo ? '#2a2a2a' : '#1a1a1a'}
+                  stroke={inFila ? '#D4AF37' : passo ? '#8a8a8a' : '#4a4a4a'}
                   strokeWidth={1.5}
                   strokeDasharray={!passo ? '3 3' : undefined}
-                  style={{ transition: 'r 0.8s ease, fill 0.8s ease, stroke 0.8s ease' }}
+                  className={inFila ? 'accendi-cerchio' : undefined}
+                  style={{ transition: 'r 0.8s ease, fill 0.8s ease, stroke 0.8s ease', ...(inFila ? ritardo : {}) }}
                 />
-                {ordine && passo && (
-                  <text y={5} textAnchor="middle" fontSize={14} fontWeight={700} fill="#0a0a0a">{i + 1}</text>
+                {inFila && (
+                  <text y={5} textAnchor="middle" fontSize={14} fontWeight={700} fill="#0a0a0a" className="accendi-numero" style={ritardo}>{i + 1}</text>
                 )}
                 <text
-                  x={etichettaSotto ? 0 : 30}
-                  y={etichettaSotto ? (ordine && passo ? 40 : 26) : 5}
+                  x={etichettaSotto ? 0 : 34}
+                  y={etichettaSotto ? (inFila ? 44 : 26) : 5}
                   textAnchor={etichettaSotto ? 'middle' : 'start'}
                   fontSize={d.verticale ? 15 : 14}
-                  fontWeight={ordine && passo ? 700 : 500}
-                  fill={ordine && passo ? '#ffffff' : passo ? '#bdbdbd' : '#8a8a8a'}
+                  fontWeight={inFila ? 700 : 500}
+                  fill={inFila ? '#ffffff' : passo ? '#bdbdbd' : '#8a8a8a'}
+                  className={inFila ? 'accendi-etichetta' : undefined}
+                  style={inFila ? ritardo : undefined}
                 >
                   {nome}
                 </text>

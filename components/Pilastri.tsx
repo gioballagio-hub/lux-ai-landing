@@ -1,5 +1,6 @@
 import React from 'react';
 import { HeartHandshake, LineChart, Landmark } from 'lucide-react';
+import { Fila, InFila } from './comuni';
 
 // I tre pilastri del valore, disegnati come le colonne di un tempio: frontone, colonne, basamento.
 // Sul telefono le colonne vanno una sotto l'altra e il frontone sparisce.
@@ -35,23 +36,23 @@ const Pilastri: React.FC = () => (
 
     {/* colonne */}
     <div className="grid md:grid-cols-3 gap-6 md:gap-10 md:px-6">
-      {PILASTRI.map((p) => (
-        <div key={p.titolo} className="flex flex-col items-center">
+      <Fila passo={350}>{(prenota) => PILASTRI.map((p) => (
+        <InFila key={p.titolo} prenota={prenota} className="flex flex-col items-center">
           <div className="w-full h-2.5 bg-[#D4AF37]/60 rounded-sm" />
           <div className="relative w-[90%] flex-1 border-x border-[#D4AF37]/35 bg-[#121212] px-5 py-10 text-center overflow-hidden">
             {/* scanalature della colonna */}
             <span className="absolute inset-y-0 left-1/4 border-l border-white/[0.04]" aria-hidden="true" />
             <span className="absolute inset-y-0 left-1/2 border-l border-white/[0.04]" aria-hidden="true" />
             <span className="absolute inset-y-0 left-3/4 border-l border-white/[0.04]" aria-hidden="true" />
-            <span className="relative mx-auto mb-5 w-14 h-14 rounded-full border border-[#D4AF37]/60 bg-[#0a0a0a] flex items-center justify-center">
+            <span className="onda mx-auto mb-5 w-14 h-14 rounded-full border border-[#D4AF37]/60 bg-[#0a0a0a] flex items-center justify-center">
               <p.icona size={26} className="text-[#D4AF37]" />
             </span>
             <h3 className="relative font-display font-bold text-xl mb-3">{p.titolo}</h3>
             <p className="relative testo">{p.testo}</p>
           </div>
           <div className="w-full h-2.5 bg-[#D4AF37]/60 rounded-sm" />
-        </div>
-      ))}
+        </InFila>
+      ))}</Fila>
     </div>
 
     {/* basamento a due gradini */}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Phone, MessageCircle, Mail, User, Users, Sheet, Database, LayoutDashboard } from 'lucide-react';
-import { riduciMovimento, useInVista } from './comuni';
+import { useInVista } from './comuni';
 
 // «Il groviglio che si ordina»: prima ogni cliente passa da telefono, WhatsApp e mail e tutto arriva a una persona;
 // con il portale i clienti ordinano in un posto solo e gli ordini arrivano in una schermata che vede tutto il team.
@@ -37,7 +37,7 @@ const Groviglio: React.FC = () => {
 
   // È un disegno, non un testo da leggere: quando compare passa da solo a «con il portale», una volta
   useEffect(() => {
-    if (!visto || toccato || riduciMovimento()) return;
+    if (!visto || toccato) return;
     const id = setTimeout(() => setDopo(true), 1800);
     return () => clearTimeout(id);
   }, [visto, toccato]);

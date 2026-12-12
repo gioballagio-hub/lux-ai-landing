@@ -1,11 +1,17 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
 // La presentazione con la voce si apre in grande; parte solo quando la apre chi visita
 const VideoModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const chiudi = useRef<HTMLButtonElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
   const suChiudi = useRef(onClose);
   suChiudi.current = onClose;
+  // Su iPhone un video con l'audio parte solo se lo si chiede durante il tocco: lo si chiede subito, appena il
+  // riquadro compare. Se il browser lo blocca comunque, resta il pulsante play del video.
+  useLayoutEffect(() => {
+    video.current?.play()?.catch(() => {});
+  }, []);
   useEffect(() => {
     const prima = document.activeElement as HTMLElement | null;
     chiudi.current?.focus();
@@ -27,6 +33,7 @@ const VideoModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           <X size={24} className="text-gray-300" />
         </button>
         <video
+          ref={video}
           className="w-full rounded-2xl gold-border bg-black"
           src="/video/aixum-presentazione-sito.mp4"
           poster="/video/copertina.jpg"
