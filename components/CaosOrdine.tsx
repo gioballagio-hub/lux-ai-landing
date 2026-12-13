@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useInVista } from './comuni';
 
-// «Dal caos all'ordine» (idea di Giovanni dell'11/12): una rete di informazioni aggrovigliata, dove il processo è
+// «Dal caos all'ordine»: una rete di informazioni aggrovigliata, dove il processo è
 // mescolato a Excel, post-it e messaggi, diventa una sequenza ordinata di passaggi numerati.
 // Esempio generico a scopo illustrativo.
 

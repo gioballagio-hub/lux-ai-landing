@@ -20,7 +20,7 @@ export const TestoPrivacy: React.FC = () => (
         <p>Raccogliamo dati personali per fornire e migliorare i nostri servizi. Le tipologie di dati raccolti includono:</p>
         <ul className="list-disc pl-6 mt-4 space-y-2">
           <li><strong className="text-gray-300">Dati di Navigazione:</strong> Indirizzi IP, tipo di browser, orari di accesso e altri parametri relativi al sistema operativo e all'ambiente informatico dell'utente, raccolti tramite cookie o altre tecnologie di tracciamento.</li>
-          <li><strong className="text-gray-300">Dati forniti volontariamente dall'utente:</strong> Nome, cognome, indirizzo email, numero di telefono e informazioni aziendali fornite tramite servizi di terze parti come Google Calendar per la prenotazione di consulenze.</li>
+          <li><strong className="text-gray-300">Dati forniti volontariamente dall'utente:</strong> Nome, cognome, indirizzo email, numero di telefono e informazioni aziendali fornite tramite il modulo di contatto del sito o tramite servizi di terze parti come Google Calendar per la prenotazione di consulenze.</li>
         </ul>
       </section>
       
@@ -41,7 +41,7 @@ export const TestoPrivacy: React.FC = () => (
 
       <section>
         <h3 className="text-white font-bold text-xl mb-3">Comunicazione dei Dati e Terze Parti</h3>
-        <p>I tuoi dati non saranno diffusi. Potranno essere comunicati a fornitori di servizi esterni (es. Calendar per le prenotazioni, fornitori di servizi tecnici, hosting provider) nominati, se necessario, Responsabili del Trattamento. L'elenco aggiornato dei Responsabili potrà sempre essere richiesto al Titolare del Trattamento.</p>
+        <p>I tuoi dati non saranno diffusi. Potranno essere comunicati a fornitori di servizi esterni (es. Calendar per le prenotazioni, Web3Forms per l'inoltro via email dei messaggi del modulo di contatto, fornitori di servizi tecnici, hosting provider) nominati, se necessario, Responsabili del Trattamento. Web3Forms ha i server negli Stati Uniti: i messaggi del modulo passano dai suoi server, che li inoltrano via email al Titolare e, come dichiara il servizio, non li archiviano. L'elenco aggiornato dei Responsabili potrà sempre essere richiesto al Titolare del Trattamento.</p>
       </section>
       
       <section>

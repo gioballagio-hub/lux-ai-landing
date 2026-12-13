@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { Intestazione, PulsanteChiamata } from '../components/comuni';
+import { giaVisibile, inScena } from '../components/scorrimento';
 
 // I sintomi che il cliente vive già, anche se non li chiama problema
 const SINTOMI = [
@@ -11,6 +12,31 @@ const SINTOMI = [
   'Qualche reso nasce da un messaggio letto male o da una chiamata dimenticata.',
   'Alcune cose si fanno su Excel perché il gestionale non le prevede.',
 ];
+
+// Le frasi di chi tiene tutto in testa arrivano come messaggi in chat: prima i tre puntini di chi sta scrivendo,
+// poi il fumetto. Nell'HTML preparato in anticipo i messaggi sono già visibili; si nascondono solo se sono ancora
+// sotto lo schermo, e quando ci si arriva arrivano da soli, uno dopo l'altro (stato nell'attributo data-chat).
+const MESSAGGI = ['Te lo rimando per mail.', 'Ti richiamo per confermare.', 'Controllo e ti faccio sapere.'];
+
+const Chat: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || giaVisibile(el)) return;
+    el.dataset.chat = 'attesa';
+    return inScena({ el, aTempo: true, accendi: () => { el.dataset.chat = 'acceso'; } });
+  }, []);
+  return (
+    <div ref={ref} data-no-compare="" className="chat max-w-sm mx-auto mt-8 flex flex-col items-start gap-2">
+      {MESSAGGI.map((m, i) => (
+        <div key={m} className="relative" style={{ '--i': i } as React.CSSProperties}>
+          <span className="chat-scrive" aria-hidden="true"><i /><i /><i /></span>
+          <p className="chat-fumetto">{m}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const esito = (n: number) => {
   if (n === 0) return 'Spunta quello che succede anche da te. Le risposte restano sul tuo schermo.';
@@ -35,7 +61,8 @@ const TiRiconosci: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <Intestazione
           titolo="Ti riconosci?"
-          sotto="«Te lo rimando per mail. Ti richiamo per confermare. Controllo e ti faccio sapere.» Se tutto passa da una o due persone, basta una telefonata lunga e il resto aspetta."
+          mezzo={<Chat />}
+          sotto="Se tutto passa da una o due persone, basta una telefonata lunga e il resto aspetta."
         />
         <div className="max-w-3xl mx-auto">
           <div className="grid sm:grid-cols-2 gap-3">
@@ -59,7 +86,7 @@ const TiRiconosci: React.FC = () => {
           </div>
 
           <div className="mt-8 text-center min-h-[6rem]" aria-live="polite">
-            <p className={n >= 3 ? 'text-white text-lg max-w-2xl mx-auto' : 'text-gray-400'}>{esito(n)}</p>
+            <p data-vivo="" className={n >= 3 ? 'text-white text-lg max-w-2xl mx-auto' : 'text-gray-400'}>{esito(n)}</p>
             {n >= 3 && <PulsanteChiamata className="mt-5" />}
           </div>
         </div>

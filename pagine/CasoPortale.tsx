@@ -29,10 +29,21 @@ const NUMERI_IN_PIU: VoceNumero[] = [
 ];
 
 const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
-  <>
-    <section id="caso-storia" className="pt-32 md:pt-36 pb-16 px-6">
+  <div className="pagina-caso">
+    {/* fascia d'oro: dice subito che questa è un'altra pagina */}
+    <div className="mt-[72px] gold-gradient text-black">
+      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
+        <p className="font-display font-extrabold uppercase tracking-[0.18em] text-xs md:text-sm">
+          Caso studio<span className="hidden sm:inline"> · Portale per gli ordini</span>
+        </p>
+        <a href="/" className="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border-2 border-black/80 text-sm font-bold whitespace-nowrap hover:bg-black hover:text-[#D4AF37] transition-colors">
+          <ArrowLeft size={16} /> Torna al sito
+        </a>
+      </div>
+    </div>
+
+    <section id="caso-storia" className="pt-16 md:pt-20 pb-16 px-6">
       <div className="max-w-7xl mx-auto">
-        <a href="/" className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-[#D4AF37] mb-12"><ArrowLeft size={16} /> Torna alla pagina principale</a>
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-gray-400 mb-3">Un caso vero, con i suoi numeri.</p>
           <h1 className="font-display font-extrabold text-4xl md:text-6xl leading-tight mb-8">Un portale dove i clienti ordinano da soli.</h1>
@@ -50,7 +61,7 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
       </div>
     </section>
 
-    <section id="caso-cosa-ho-fatto" className="py-24 md:py-32 px-6 bg-[#0e0e0e] border-t border-white/5">
+    <section id="caso-cosa-ho-fatto" className="py-24 md:py-32 px-6 bg-[var(--fondo-2)] border-t border-white/5">
       <div className="max-w-7xl mx-auto">
         <Intestazione titolo="Cosa abbiamo fatto, in ordine." />
         <ol className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
@@ -58,7 +69,7 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
           <span className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] border-t border-dashed border-[#D4AF37]/40" aria-hidden="true" />
           <Fila passo={600}>{(prenota) => PASSI.map((p, i) => (
             <InFila key={p.titolo} as="li" prenota={prenota} className="relative text-center">
-              <span className="onda mx-auto mb-6 w-16 h-16 rounded-full border border-[#D4AF37]/60 bg-[#0e0e0e] flex items-center justify-center">
+              <span className="onda mx-auto mb-6 w-16 h-16 rounded-full border border-[#D4AF37]/60 bg-[var(--fondo-2)] flex items-center justify-center">
                 <p.icona size={26} className="text-[#D4AF37]" />
                 <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-[#D4AF37] text-black text-xs font-bold flex items-center justify-center">{i + 1}</span>
               </span>
@@ -73,8 +84,8 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
 
         <Intestazione titolo="Cosa fa il portale." />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Fila passo={200}>{(prenota) => COSE_DEL_PORTALE.map((c) => (
-            <InFila key={c.titolo} prenota={prenota} className="p-7 rounded-2xl border border-white/10 bg-[#111] hover:border-[#D4AF37]/40 transition-colors">
+          <Fila passo={800}>{(prenota) => COSE_DEL_PORTALE.map((c) => (
+            <InFila carta key={c.titolo} prenota={prenota} className="p-7 rounded-2xl border border-white/10 bg-[var(--scheda)] hover:border-[#D4AF37]/40 transition-colors">
               <span className="mb-5 w-12 h-12 rounded-xl bg-[#D4AF37]/10 flex items-center justify-center">
                 <c.icona size={24} className="text-[#D4AF37]" />
               </span>
@@ -96,12 +107,12 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
     <section id="caso-persone" className="py-24 md:py-32 px-6 border-t border-white/5">
       <Intestazione titolo="Chi lo usa ogni giorno." sotto="Un programma serve se le persone lo usano volentieri." />
       <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
-        <Fila passo={250}>{(prenota) => (<>
-        <InFila prenota={prenota} className="p-8 rounded-2xl border border-white/10 bg-[#111]">
+        <Fila passo={800}>{(prenota) => (<>
+        <InFila carta prenota={prenota} className="p-8 rounded-2xl border border-white/10 bg-[var(--scheda)]">
           <h3 className="font-display font-bold text-2xl mb-3">Il team</h3>
           <p className="testo text-lg">L'ha usato da subito, perché le schermate sono semplici e pulite. Tutti i suggerimenti delle persone sono stati ascoltati, e il portale è cresciuto con loro.</p>
         </InFila>
-        <InFila prenota={prenota} className="p-8 rounded-2xl border border-white/10 bg-[#111]">
+        <InFila carta prenota={prenota} className="p-8 rounded-2xl border border-white/10 bg-[var(--scheda)]">
           <h3 className="font-display font-bold text-2xl mb-3">I clienti</h3>
           <p className="testo text-lg">Vedono che i loro suggerimenti vengono presi in considerazione, e che il servizio migliora anche grazie a loro.</p>
         </InFila>
@@ -109,7 +120,7 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
       </div>
     </section>
 
-    <section id="caso-valore" className="py-24 md:py-32 px-6 bg-[#0e0e0e] border-t border-white/5">
+    <section id="caso-valore" className="py-24 md:py-32 px-6 bg-[var(--fondo-2)] border-t border-white/5">
       <Intestazione titolo="Il valore che resta all'azienda." sotto="Gli ordini sono solo la parte che si vede." />
       <Pilastri />
     </section>
@@ -126,7 +137,7 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
         </div>
       </div>
     </section>
-  </>
+  </div>
 );
 
 export default CasoPortale;

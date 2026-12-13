@@ -1,6 +1,6 @@
 import React from 'react';
 import { MonitorSmartphone, Users, Link2 } from 'lucide-react';
-import { InFila, Intestazione, useFila } from '../components/comuni';
+import { Evidenzia, InFila, Intestazione, useFila } from '../components/comuni';
 
 // Cosa ricevi, detto in modo concreto: spiega cos'è il «programma su misura» a chi non sa niente
 const VOCI = [
@@ -22,14 +22,14 @@ const VOCI = [
 ];
 
 const CosaRicevi: React.FC = () => {
-  const prenota = useFila(250);
+  const prenota = useFila(800);
   return (
   <section className="py-24 md:py-32 px-6 border-t border-white/5" id="cosa-ricevi">
     <div className="max-w-7xl mx-auto">
-      <Intestazione titolo="Cosa ricevi." sotto="Un programma tuo, costruito su come lavori. Per esempio per gli ordini, il magazzino o le spedizioni." />
+      <Intestazione titolo="Cosa ricevi." sotto={<>Un programma tuo, <Evidenzia>costruito su come lavori</Evidenzia>. Per esempio per gli ordini, il magazzino o le spedizioni.</>} />
       <div className="grid md:grid-cols-3 gap-6">
         {VOCI.map((v) => (
-          <InFila key={v.titolo} prenota={prenota} className="p-8 rounded-2xl border border-white/10 bg-[#111] text-center">
+          <InFila carta key={v.titolo} prenota={prenota} className="p-8 rounded-2xl border border-white/10 bg-[#111] text-center">
             <span className="mx-auto mb-6 w-16 h-16 rounded-full border border-[#D4AF37]/60 bg-[#0a0a0a] flex items-center justify-center">
               <v.icona size={28} className="text-[#D4AF37]" />
             </span>

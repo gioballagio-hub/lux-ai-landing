@@ -1,5 +1,5 @@
-// Google Analytics 4, solo dopo il consenso nel banner dei cookie (scelta di Giovanni dell'11/12).
-// L'ID (G-…) lo crea Giovanni in Google Analytics e va scritto qui: finché è vuoto non si carica niente.
+// Google Analytics 4, solo dopo il consenso nel banner dei cookie.
+// L'ID (G-…) si crea in Google Analytics e va scritto qui: finché è vuoto non si carica niente.
 // L'ID non è un segreto: chi visita il sito lo vede comunque nella pagina.
 export const GA_ID = '';
 

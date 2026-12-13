@@ -1,17 +1,20 @@
 import React from 'react';
 import { Play } from 'lucide-react';
-import { EMAIL, PulsanteChiamata } from '../components/comuni';
+import { EMAIL, Evidenzia, PulsanteChiamata } from '../components/comuni';
+import ModuloContatto from '../components/ModuloContatto';
 
-// Due strade di contatto: parlare subito con una persona, oppure informarsi prima con il video
+// Tre strade di contatto: scrivere con il modulo, prenotare subito la chiamata, oppure informarsi prima con il video
 const Contatti: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
   <section className="py-24 md:py-32 px-6 border-t border-white/5" id="contatti">
     <div className="max-w-3xl mx-auto text-center">
       <h2 className="font-display font-extrabold text-5xl md:text-6xl leading-tight mb-6">Parliamone.</h2>
       <p className="testo text-lg md:text-xl mb-10">
-        15 minuti al telefono, gratis, nel giorno che scegli tu. Ci fai le domande che hai, ci racconti come lavorate e
-        vediamo insieme dove possiamo esserti utili. Chi comincia oggi a usare questi strumenti nei suoi processi può
-        prendere un vantaggio su chi aspetta.
+        Raccontaci come lavorate oggi e dove perdete tempo. Ti ricontattiamo per <Evidenzia>15 minuti al telefono, gratis</Evidenzia>: ci fai
+        le domande che hai e vediamo insieme dove possiamo esserti utili. Chi comincia oggi a usare questi strumenti nei
+        suoi processi può prendere un vantaggio su chi aspetta.
       </p>
+      <ModuloContatto />
+      <p className="mt-12 mb-5 text-gray-400">Preferisci scegliere subito il giorno della chiamata?</p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
         <PulsanteChiamata />
         <button

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Play, Check } from 'lucide-react';
-import { PulsanteChiamata } from '../components/comuni';
+import { Evidenzia, PulsanteChiamata, ParoleCheCadono, ParoleCheCompaiono } from '../components/comuni';
 
 // Le domande che i clienti fanno ogni giorno galleggiano intorno al titolo; una alla volta trovano la risposta del portale.
 // «quando»: da quale larghezza di schermo si vede (sul telefono solo due, ai lati del titolo solo sugli schermi larghi)
@@ -60,17 +60,18 @@ const Apertura: React.FC<{ onVideo: () => void }> = ({ onVideo }) => {
       })}
     </div>
 
-    {/* Come le sezioni di Martes: tutto centrato, il video sotto, grande */}
+    {/* Tutto centrato, il video sotto, grande */}
     <div className="relative max-w-4xl mx-auto text-center">
       <p className="text-gray-400 text-base mb-5">AIXUM · Software su misura per PMI</p>
       <h1 className="font-display font-extrabold leading-[1.05] text-5xl sm:text-6xl md:text-7xl mb-8">
-        Prima il processo,<br />
-        <span className="text-[#D4AF37]">poi il software.</span>
+        <ParoleCheCadono testo="Prima il processo," /><br />
+        <span className="text-[#D4AF37]"><ParoleCheCadono testo="poi il software." da={3} /></span>
       </h1>
-      <p className="testo text-lg md:text-xl max-w-2xl mx-auto mb-10">
-        Mappiamo i processi della tua azienda, togliamo i passaggi inutili e li automatizziamo con un programma fatto su
-        misura: un portale dove i clienti ordinano da soli, ordini e magazzino in un posto solo, il sapere di poche persone
-        messo per iscritto.
+      {/* compare parola per parola mentre il titolo finisce di cadere; data-no-compare: ha già il suo effetto */}
+      <p data-no-compare="" className="testo text-lg md:text-xl max-w-2xl mx-auto mb-10">
+        <ParoleCheCompaiono inizio={1.2} testo="Mappiamo i processi della tua azienda," />{' '}
+        <Evidenzia><ParoleCheCompaiono inizio={1.2} da={6} testo="togliamo i passaggi inutili" /></Evidenzia>{' '}
+        <ParoleCheCompaiono inizio={1.2} da={10} testo="e li automatizziamo con un programma fatto su misura: un portale dove i clienti ordinano da soli, ordini e magazzino in un posto solo, il sapere di poche persone messo per iscritto." />
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
         <PulsanteChiamata testo="Prenota 15 minuti" />
@@ -102,10 +103,7 @@ const Apertura: React.FC<{ onVideo: () => void }> = ({ onVideo }) => {
           </span>
         </span>
       </button>
-      <p className="mt-3 text-sm text-gray-400 flex justify-between">
-        <span>La presentazione in 2 minuti, con sottotitoli</span>
-        <span>Voce generata con AI</span>
-      </p>
+      <p className="mt-3 text-sm text-gray-400 text-center">La presentazione in 2 minuti, con sottotitoli</p>
     </div>
   </section>
   );

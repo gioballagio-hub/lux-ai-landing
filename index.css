@@ -10,7 +10,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .font-display { font-family: 'Montserrat', sans-serif; }
-/* Grafica sobria (scelta dell'11/12): un oro solo e pieno, niente vetro né aloni */
+
+/* Fondi: neri nella home, grigio scuro nella pagina del caso, così si capisce che è un'altra pagina */
+:root { --fondo: #0a0a0a; --fondo-2: #0e0e0e; --scheda: #111111; }
+.pagina-caso { --fondo: #1b1c1f; --fondo-2: #212226; --scheda: #2a2b30; background-color: var(--fondo); }
+/* Grafica sobria: un oro solo e pieno, niente vetro né aloni */
 .gold-gradient { background-color: #D4AF37; }
 .gold-gradient:hover { background-color: #E0BD4C; }
 .gold-text-gradient { color: #D4AF37; }
@@ -82,13 +86,79 @@ html {
 
 /* Elementi in fila (InFila in comuni.tsx): compaiono salendo un poco; i cerchi con classe «luce» si accendono d'oro
    con un'onda, «luce-piena» si riempie d'oro, «onda» fa solo l'onda */
-.in-fila-attesa { opacity: 0; transform: translateY(18px); }
-.in-fila-acceso { animation: in-fila-entra 0.7s ease both; }
+/* Testo che compare mentre si scorre (useTestoCheCompare) */
+[data-compare="attesa"] { opacity: 0; transform: translateY(16px); }
+[data-compare="acceso"] { animation: in-fila-entra 0.8s ease both; }
+/* Parole dei titoli che piovono dall'alto e atterrano con un piccolo rimbalzo; parole dei paragrafi che si compongono */
+[data-compare="pioggia"] .parola, [data-compare="parole"] .parola { display: inline-block; }
+[data-compare="pioggia"] .parola { animation: parola-piove 1.1s both; }
+[data-compare="parole"] .parola { animation: parola-compone 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+/* Lettere che si riordinano (data-riordina): partono ognuna al posto di un'altra e scivolano al loro */
+[data-compare="lettere"] .parola, [data-compare="riordina"] .parola { display: inline-block; white-space: nowrap; }
+[data-compare="lettere"] .lettera, [data-compare="riordina"] .lettera { display: inline-block; }
+[data-compare="lettere"] .lettera { opacity: 0; }
+[data-compare="riordina"] .lettera { animation: lettera-riordina 1.8s both; }
+@keyframes lettera-riordina {
+  0% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--giro)); }
+  20%, 45% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--giro)); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  100% { opacity: 1; transform: none; }
+}
+/* Frase chiave: in oro e in grassetto, senza sottolineature; compare insieme alla frase che la contiene */
+.evidenzia { color: #D4AF37; font-weight: 700; }
+/* Ciò che sporge di lato (gli aloni che si allargano attorno ai cerchi) si taglia al bordo dello schermo invece di
+   allargare la pagina; «clip» non crea una zona che scorre, quindi la mappa fissa continua a funzionare */
+main { overflow-x: clip; }
+/* Messaggi come in chat: tre puntini di chi scrive, poi il fumetto; uno dopo l'altro */
+.chat-fumetto { margin: 0; padding: 0.6rem 1rem; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; background: #1c1c1f; border: 1px solid rgba(255, 255, 255, 0.08); color: #fff; font-size: 1rem; line-height: 1.4; text-align: left; }
+.chat-scrive { position: absolute; left: 0; top: 0; display: flex; gap: 4px; align-items: center; padding: 0.85rem 1rem; border-radius: 1.1rem 1.1rem 1.1rem 0.3rem; background: #1c1c1f; border: 1px solid rgba(255, 255, 255, 0.08); opacity: 0; }
+.chat-scrive i { width: 6px; height: 6px; border-radius: 50%; background: #9ca3af; animation: chat-punto 0.9s ease-in-out infinite; }
+.chat-scrive i:nth-child(2) { animation-delay: 0.15s; }
+.chat-scrive i:nth-child(3) { animation-delay: 0.3s; }
+[data-chat="attesa"] .chat-fumetto { opacity: 0; }
+[data-chat="acceso"] .chat-scrive { animation: chat-scrive 1s both; animation-delay: calc(var(--i) * 1.5s); }
+[data-chat="acceso"] .chat-fumetto { transform-origin: left bottom; animation: chat-arriva 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; animation-delay: calc(var(--i) * 1.5s + 0.9s); }
+@keyframes chat-punto { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-4px); } }
+@keyframes chat-scrive { 0% { opacity: 0; transform: scale(0.8); } 15%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes chat-arriva { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: none; } }
+/* Titolo di apertura: le stesse parole che piovono, appena si apre la pagina (ParoleCheCadono) */
+.parola-cade { display: inline-block; animation: parola-piove 1.3s both; }
+/* Frase di apertura: parola per parola, come i paragrafi più in basso (ParoleCheCompaiono) */
+.parola-appare { display: inline-block; animation: parola-compone 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes parola-piove {
+  0% { opacity: 0; transform: translateY(var(--da, -60vh)) rotate(var(--giro, 0deg)); animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.6); }
+  15% { opacity: 1; }
+  70% { opacity: 1; transform: translateY(0) rotate(0deg); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+  84% { transform: translateY(-0.2em) rotate(0deg); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes parola-compone { from { opacity: 0; transform: translateY(0.5em); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+[data-fila="attesa"] { opacity: 0; transform: translateY(18px); }
+[data-fila="acceso"] { animation: in-fila-entra 0.7s ease both; }
+/* Schede che compaiono come carte fatte girare sullo spigolo, come una trottola (InFila con «carta»): quattro giri
+   sempre più lenti, oscillano sempre di più, cadono, rimbalzano due volte e si fermano dritte. Tutti i passaggi
+   hanno le stesse funzioni, così i giri restano interi; la velocità è nei valori, quindi tra un passaggio e l'altro
+   il moto è uniforme, tranne nella caduta e nei rimbalzi */
+[data-carta][data-fila="attesa"] { opacity: 0; }
+[data-carta][data-fila="acceso"] { animation: carta-trottola 2.2s linear both; }
+@keyframes carta-trottola {
+  0% { opacity: 0; transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-1440deg) rotateZ(0deg) scale(0.96); }
+  8% { opacity: 1; }
+  20% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-880deg) rotateZ(3deg) scale(0.97); }
+  35% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-480deg) rotateZ(-5deg) scale(0.98); }
+  50% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-180deg) rotateZ(8deg) scale(0.99); }
+  60% { transform: perspective(1200px) translateY(-24px) rotateX(10deg) rotateY(-30deg) rotateZ(-11deg) scale(1); animation-timing-function: ease-in; }
+  68% { transform: perspective(1200px) translateY(0px) rotateX(26deg) rotateY(0deg) rotateZ(4deg) scale(1); animation-timing-function: ease-out; }
+  77% { transform: perspective(1200px) translateY(-16px) rotateX(-8deg) rotateY(0deg) rotateZ(-2deg) scale(1); animation-timing-function: ease-in; }
+  85% { transform: perspective(1200px) translateY(0px) rotateX(9deg) rotateY(0deg) rotateZ(1deg) scale(1); animation-timing-function: ease-out; }
+  92% { transform: perspective(1200px) translateY(-4px) rotateX(-2deg) rotateY(0deg) rotateZ(0deg) scale(1); animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: perspective(1200px) translateY(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+}
+
 @keyframes in-fila-entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .luce, .onda { position: relative; }
-.in-fila-attesa .luce, .in-fila-attesa .luce-piena { border-color: rgba(255, 255, 255, 0.25); color: #e5e5e5; background-color: transparent; }
-.in-fila-acceso .luce { animation: luce-accendi 0.5s ease 0.45s both; }
-.in-fila-acceso .luce-piena { animation: luce-riempi 0.5s ease 0.45s both; }
+[data-fila="attesa"] .luce, [data-fila="attesa"] .luce-piena { border-color: rgba(255, 255, 255, 0.25); color: #e5e5e5; background-color: transparent; }
+[data-fila="acceso"] .luce { animation: luce-accendi 0.5s ease 0.45s both; }
+[data-fila="acceso"] .luce-piena { animation: luce-riempi 0.5s ease 0.45s both; }
 @keyframes luce-accendi {
   from { border-color: rgba(255, 255, 255, 0.25); color: #e5e5e5; }
   to { border-color: #D4AF37; color: #D4AF37; }
@@ -97,7 +167,7 @@ html {
   from { border-color: rgba(255, 255, 255, 0.25); color: #e5e5e5; background-color: transparent; }
   to { border-color: #D4AF37; color: #0a0a0a; background-color: #D4AF37; }
 }
-.in-fila-acceso .luce::after, .in-fila-acceso .luce-piena::after, .in-fila-acceso .onda::after {
+[data-fila="acceso"] .luce::after, [data-fila="acceso"] .luce-piena::after, [data-fila="acceso"] .onda::after {
   content: '';
   position: absolute;
   inset: -2px;
