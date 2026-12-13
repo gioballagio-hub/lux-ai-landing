@@ -84,7 +84,7 @@ const PrimaDopo: React.FC = () => {
   };
   const annulla = () => { gesto.current = null; };
   return (
-    <div>
+    <div data-no-compare="">
       <div
         ref={riquadro}
         onPointerDown={giu}

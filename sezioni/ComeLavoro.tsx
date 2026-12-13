@@ -1,5 +1,5 @@
 import React from 'react';
-import { InFila, Intestazione, useFila } from '../components/comuni';
+import { Evidenzia, InFila, Intestazione, useFila } from '../components/comuni';
 import MappaProcesso from '../components/MappaProcesso';
 
 // Metodo e primo passo in una sola sequenza, cinque colonne uguali
@@ -17,7 +17,7 @@ const ComeLavoro: React.FC = () => {
   return (
   <section className="py-24 md:py-32 px-6 border-t border-white/5" id="come-lavoro">
     <div className="max-w-7xl mx-auto">
-      <Intestazione titolo="Come lavoriamo." sotto="Se automatizzi un processo senza migliorarlo, produci inefficienza in automatico. Per questo partiamo dal processo." />
+      <Intestazione titolo="Come lavoriamo." riordina sotto={<>Se automatizzi un processo senza migliorarlo, produci inefficienza in automatico. <Evidenzia>Per questo partiamo dal processo.</Evidenzia></>} />
 
       <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
         {PASSI.map((p, i) => (

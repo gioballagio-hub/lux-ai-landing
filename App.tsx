@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Menu from './sezioni/Menu';
+import { useTestoCheCompare } from './components/comuni';
 import Piede from './sezioni/Piede';
 import Home from './pagine/Home';
 import CasoPortale from './pagine/CasoPortale';
@@ -18,6 +19,7 @@ type Consenso = 'loading' | 'pending' | 'accepted' | 'rejected' | 'custom';
 
 const App: React.FC<{ pagina: Pagina }> = ({ pagina }) => {
   const [showVideo, setShowVideo] = useState(false);
+  useTestoCheCompare(pagina);
   const [showCookiePrefs, setShowCookiePrefs] = useState(false);
   // «loading» finché non si legge la scelta salvata: così il banner non lampeggia a chi ha già scelto
   const [cookieConsent, setCookieConsent] = useState<Consenso>('loading');
@@ -75,7 +77,7 @@ const App: React.FC<{ pagina: Pagina }> = ({ pagina }) => {
 
   return (
     <div className="min-h-screen">
-      <Menu />
+      <Menu caso={pagina === 'caso'} />
       <main>
         {pagina === 'caso' ? <CasoPortale onVideo={apriVideo} />
           : pagina === 'privacy' ? <Privacy />

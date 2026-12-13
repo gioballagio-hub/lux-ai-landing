@@ -27,7 +27,7 @@ const Pilastri: React.FC = () => (
     {/* frontone e architrave */}
     <div className="hidden md:block" aria-hidden="true">
       <svg viewBox="0 0 1000 110" className="w-full block">
-        <polygon points="10,104 500,8 990,104" fill="#141414" stroke="#D4AF37" strokeOpacity="0.6" strokeWidth="2" />
+        <polygon points="10,104 500,8 990,104" style={{ fill: 'var(--scheda)' }} stroke="#D4AF37" strokeOpacity="0.6" strokeWidth="2" />
         <circle cx="500" cy="70" r="18" fill="none" stroke="#D4AF37" strokeOpacity="0.8" strokeWidth="2" />
         <circle cx="500" cy="70" r="5" fill="#D4AF37" />
       </svg>
@@ -39,12 +39,12 @@ const Pilastri: React.FC = () => (
       <Fila passo={350}>{(prenota) => PILASTRI.map((p) => (
         <InFila key={p.titolo} prenota={prenota} className="flex flex-col items-center">
           <div className="w-full h-2.5 bg-[#D4AF37]/60 rounded-sm" />
-          <div className="relative w-[90%] flex-1 border-x border-[#D4AF37]/35 bg-[#121212] px-5 py-10 text-center overflow-hidden">
+          <div className="relative w-[90%] flex-1 border-x border-[#D4AF37]/35 bg-[var(--scheda)] px-5 py-10 text-center overflow-hidden">
             {/* scanalature della colonna */}
             <span className="absolute inset-y-0 left-1/4 border-l border-white/[0.04]" aria-hidden="true" />
             <span className="absolute inset-y-0 left-1/2 border-l border-white/[0.04]" aria-hidden="true" />
             <span className="absolute inset-y-0 left-3/4 border-l border-white/[0.04]" aria-hidden="true" />
-            <span className="onda mx-auto mb-5 w-14 h-14 rounded-full border border-[#D4AF37]/60 bg-[#0a0a0a] flex items-center justify-center">
+            <span className="onda mx-auto mb-5 w-14 h-14 rounded-full border border-[#D4AF37]/60 bg-[var(--fondo)] flex items-center justify-center">
               <p.icona size={26} className="text-[#D4AF37]" />
             </span>
             <h3 className="relative font-display font-bold text-xl mb-3">{p.titolo}</h3>
