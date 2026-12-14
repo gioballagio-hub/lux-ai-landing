@@ -17,6 +17,11 @@ const BISOGNI = [
   'Non lo so ancora',
 ];
 
+// Dipendenti: fasce della definizione europea di PMI (Raccomandazione UE 2003/361).
+// Fatturato annuo in milioni di euro, senza buchi tra una fascia e l'altra.
+const DIPENDENTI = ['1-9 dipendenti', '10-49 dipendenti', '50-249 dipendenti', '250 dipendenti o più'];
+const FATTURATO = ['< 1M', '1M - 5M', '5M - 10M', '10M - 20M', '> 20M'];
+
 const etichetta = 'block text-xs font-bold uppercase tracking-[0.12em] text-gray-400 mb-2';
 const campo = 'w-full rounded-xl border border-white/10 bg-[var(--scheda)] px-4 py-3.5 text-white placeholder:text-gray-500 focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] transition-colors';
 
@@ -69,7 +74,7 @@ const ModuloContatto: React.FC = () => {
           <input id="m-nome" name="nome" required autoComplete="name" className={campo} />
         </div>
         <div>
-          <label htmlFor="m-email" className={etichetta}>Email *</label>
+          <label htmlFor="m-email" className={etichetta}>Email aziendale *</label>
           <input id="m-email" name="email" type="email" required autoComplete="email" className={campo} />
         </div>
         <div>
@@ -79,6 +84,35 @@ const ModuloContatto: React.FC = () => {
         <div>
           <label htmlFor="m-azienda" className={etichetta}>Azienda *</label>
           <input id="m-azienda" name="azienda" required autoComplete="organization" className={campo} />
+        </div>
+        <div>
+          <label htmlFor="m-ruolo" className={etichetta}>Il tuo ruolo in azienda *</label>
+          <input id="m-ruolo" name="ruolo" required autoComplete="organization-title" placeholder="Es. titolare o commerciale" className={campo} />
+        </div>
+        <div>
+          {/* testo e non «url»: così si può scrivere anche solo www.azienda.it */}
+          <label htmlFor="m-sito" className={etichetta}>Sito dell'azienda</label>
+          <input id="m-sito" name="sito" inputMode="url" autoComplete="url" placeholder="www.azienda.it" className={campo} />
+        </div>
+        <div>
+          <label htmlFor="m-dipendenti" className={etichetta}>Dimensione dell'azienda *</label>
+          <div className="relative">
+            <select id="m-dipendenti" name="dipendenti" required defaultValue="" className={`${campo} appearance-none pr-12`}>
+              <option value="" disabled>Quanti dipendenti?</option>
+              {DIPENDENTI.map((d) => <option key={d} value={d}>{d}</option>)}
+            </select>
+            <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#D4AF37]" aria-hidden="true" />
+          </div>
+        </div>
+        <div>
+          <label htmlFor="m-fatturato" className={etichetta}>Fatturato annuale</label>
+          <div className="relative">
+            <select id="m-fatturato" name="fatturato" defaultValue="" className={`${campo} appearance-none pr-12`}>
+              <option value="">Preferisco non dirlo</option>
+              {FATTURATO.map((f) => <option key={f} value={f}>{f}</option>)}
+            </select>
+            <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#D4AF37]" aria-hidden="true" />
+          </div>
         </div>
         <div className="md:col-span-2">
           <label htmlFor="m-bisogno" className={etichetta}>Di cosa pensate di aver bisogno?</label>
@@ -90,7 +124,7 @@ const ModuloContatto: React.FC = () => {
           </div>
         </div>
         <div className="md:col-span-2">
-          <label htmlFor="m-messaggio" className={etichetta}>Come lavorate oggi? *</label>
+          <label htmlFor="m-messaggio" className={etichetta}>Descrivici in modo specifico il progetto o il bisogno *</label>
           <textarea
             id="m-messaggio"
             name="messaggio"

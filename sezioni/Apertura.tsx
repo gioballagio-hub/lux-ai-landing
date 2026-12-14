@@ -74,7 +74,7 @@ const Apertura: React.FC<{ onVideo: () => void }> = ({ onVideo }) => {
         <ParoleCheCompaiono inizio={1.2} da={10} testo="e li automatizziamo con un programma fatto su misura: un portale dove i clienti ordinano da soli, ordini e magazzino in un posto solo, il sapere di poche persone messo per iscritto." />
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
-        <PulsanteChiamata testo="Prenota 15 minuti" />
+        <PulsanteChiamata />
         <a href="#caso" className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border border-white/20 font-bold hover:border-[#D4AF37] transition-colors">
           Guarda il caso
         </a>

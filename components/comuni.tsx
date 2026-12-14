@@ -255,7 +255,7 @@ export const Evidenzia: React.FC<{ children: React.ReactNode }> = ({ children })
 );
 
 // Chiamata gratuita di 15 minuti
-export const PulsanteChiamata: React.FC<{ testo?: string; className?: string }> = ({ testo = 'Prenota 15 minuti', className = '' }) => (
+export const PulsanteChiamata: React.FC<{ testo?: string; className?: string }> = ({ testo = 'Prenota una call', className = '' }) => (
   <a
     href={CALENDAR_URL}
     target="_blank"
