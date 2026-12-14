@@ -5,7 +5,7 @@ import { evento } from './analisi';
 
 // Il modulo manda la richiesta a Web3Forms, che la inoltra per email e non la conserva.
 // Il codice di accesso è pubblico per natura (sta nella pagina): lo dice il servizio stesso.
-const CHIAVE_MODULO = '';
+const CHIAVE_MODULO = '76a656da-b58c-4468-a2c5-6d5786db953e';
 const INDIRIZZO = 'https://api.web3forms.com/submit';
 
 const BISOGNI = [
@@ -81,7 +81,7 @@ const ModuloContatto: React.FC = () => {
           <input id="m-azienda" name="azienda" required autoComplete="organization" className={campo} />
         </div>
         <div className="md:col-span-2">
-          <label htmlFor="m-bisogno" className={etichetta}>Di cosa avete bisogno?</label>
+          <label htmlFor="m-bisogno" className={etichetta}>Di cosa pensate di aver bisogno?</label>
           <div className="relative">
             <select id="m-bisogno" name="bisogno" defaultValue={BISOGNI[0]} className={`${campo} appearance-none pr-12`}>
               {BISOGNI.map((b) => <option key={b} value={b}>{b}</option>)}
