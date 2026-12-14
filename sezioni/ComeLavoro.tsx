@@ -11,13 +11,14 @@ const PASSI = [
   { titolo: 'Costruire', testo: 'Solo adesso il programma, partendo dal pezzo più utile.' },
 ];
 
-const ComeLavoro: React.FC = () => {
+// «senzaTitolo»: nella pagina del metodo titolo e frase stanno già in apertura
+const ComeLavoro: React.FC<{ senzaTitolo?: boolean }> = ({ senzaTitolo }) => {
   // i passi compaiono uno alla volta e il cerchio si accende d'oro; l'ultimo si riempie
   const prenota = useFila(700);
   return (
-  <section className="py-24 md:py-32 px-6 border-t border-white/5" id="come-lavoro">
+  <section className={`px-6 ${senzaTitolo ? 'pt-16 md:pt-20 pb-24 md:pb-32' : 'py-24 md:py-32 border-t border-white/5'}`} id="come-lavoro">
     <div className="max-w-7xl mx-auto">
-      <Intestazione titolo="Come lavoriamo." riordina sotto={<>Se automatizzi un processo senza migliorarlo, produci inefficienza in automatico. <Evidenzia>Per questo partiamo dal processo.</Evidenzia></>} />
+      {!senzaTitolo && <Intestazione titolo="Come lavoriamo." riordina sotto={<>Se automatizzi un processo senza migliorarlo, produci inefficienza in automatico. <Evidenzia>Per questo partiamo dal processo.</Evidenzia></>} />}
 
       <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
         {PASSI.map((p, i) => (
