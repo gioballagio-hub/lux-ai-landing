@@ -135,24 +135,44 @@ main { overflow-x: clip; }
 [data-fila="attesa"] { opacity: 0; transform: translateY(18px); }
 [data-fila="acceso"] { animation: in-fila-entra 0.7s ease both; }
 /* Schede che compaiono come carte fatte girare sullo spigolo, come una trottola (InFila con «carta»): un giro e mezzo
-   sempre più lento, oscillano sempre di più, cadono, rimbalzano due volte e si fermano dritte. Tutti i passaggi
-   hanno le stesse funzioni, così i giri restano interi; la velocità è nei valori, quindi tra un passaggio e l'altro
-   il moto è uniforme, tranne nella caduta e nei rimbalzi */
+   che rallenta in modo continuo, un'oscillazione che cresce, la caduta, due rimbalzi e la posizione dritta.
+   Tre animazioni separate, ognuna con il suo ritmo morbido, così la velocità non cambia mai di colpo:
+   il giro e l'inclinazione della caduta (transform), la caduta con i rimbalzi e la comparsa (translate, opacity),
+   l'oscillazione (rotate). La scheda è preparata prima di partire (will-change) e non cambia grandezza, così il
+   telefono non deve ridisegnarla durante il giro */
 [data-carta][data-fila="attesa"] { opacity: 0; }
-[data-carta][data-fila="acceso"] { animation: carta-trottola 1.8s linear both; }
-@keyframes carta-trottola {
-  0% { opacity: 0; transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-540deg) rotateZ(0deg) scale(0.96); }
-  8% { opacity: 1; }
-  20% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-330deg) rotateZ(3deg) scale(0.97); }
-  35% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-180deg) rotateZ(-5deg) scale(0.98); }
-  50% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-70deg) rotateZ(8deg) scale(0.99); }
-  60% { transform: perspective(1200px) translateY(-24px) rotateX(10deg) rotateY(-12deg) rotateZ(-11deg) scale(1); animation-timing-function: ease-in; }
-  68% { transform: perspective(1200px) translateY(0px) rotateX(26deg) rotateY(0deg) rotateZ(4deg) scale(1); animation-timing-function: ease-out; }
-  77% { transform: perspective(1200px) translateY(-16px) rotateX(-8deg) rotateY(0deg) rotateZ(-2deg) scale(1); animation-timing-function: ease-in; }
-  85% { transform: perspective(1200px) translateY(0px) rotateX(9deg) rotateY(0deg) rotateZ(1deg) scale(1); animation-timing-function: ease-out; }
-  92% { transform: perspective(1200px) translateY(-4px) rotateX(-2deg) rotateY(0deg) rotateZ(0deg) scale(1); animation-timing-function: ease-in-out; }
-  100% { opacity: 1; transform: perspective(1200px) translateY(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+[data-carta][data-fila="attesa"], [data-carta][data-fila="acceso"] { will-change: transform, opacity; }
+[data-carta][data-fila="acceso"] { animation: carta-gira 2.4s both, carta-cade 2.4s both, carta-oscilla 2.4s ease-in-out both; }
+@keyframes carta-gira {
+  0% { transform: perspective(1200px) rotateX(0deg) rotateY(-540deg); animation-timing-function: cubic-bezier(0.3, 0.45, 0.67, 1); }
+  60% { transform: perspective(1200px) rotateX(0deg) rotateY(0deg); animation-timing-function: ease-in; }
+  68% { transform: perspective(1200px) rotateX(24deg) rotateY(0deg); animation-timing-function: ease-out; }
+  77% { transform: perspective(1200px) rotateX(-7deg) rotateY(0deg); animation-timing-function: ease-in-out; }
+  86% { transform: perspective(1200px) rotateX(4deg) rotateY(0deg); animation-timing-function: ease-in-out; }
+  100% { transform: perspective(1200px) rotateX(0deg) rotateY(0deg); }
 }
+@keyframes carta-cade {
+  0% { opacity: 0; translate: 0 -28px; }
+  8% { opacity: 1; }
+  56% { translate: 0 -28px; animation-timing-function: ease-in; }
+  68% { translate: 0 0; animation-timing-function: ease-out; }
+  77% { translate: 0 -16px; animation-timing-function: ease-in; }
+  85% { translate: 0 0; animation-timing-function: ease-out; }
+  92% { translate: 0 -4px; animation-timing-function: ease-in; }
+  100% { opacity: 1; translate: 0 0; }
+}
+@keyframes carta-oscilla {
+  0% { rotate: 0deg; }
+  22% { rotate: 3deg; }
+  38% { rotate: -5deg; }
+  50% { rotate: 7deg; }
+  60% { rotate: -9deg; }
+  69% { rotate: 4deg; }
+  80% { rotate: -2deg; }
+  90% { rotate: 1deg; }
+  100% { rotate: 0deg; }
+}
+
 
 @keyframes in-fila-entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 .luce, .onda { position: relative; }
