@@ -134,19 +134,19 @@ main { overflow-x: clip; }
 @keyframes parola-compone { from { opacity: 0; transform: translateY(0.5em); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 [data-fila="attesa"] { opacity: 0; transform: translateY(18px); }
 [data-fila="acceso"] { animation: in-fila-entra 0.7s ease both; }
-/* Schede che compaiono come carte fatte girare sullo spigolo, come una trottola (InFila con «carta»): quattro giri
-   sempre più lenti, oscillano sempre di più, cadono, rimbalzano due volte e si fermano dritte. Tutti i passaggi
+/* Schede che compaiono come carte fatte girare sullo spigolo, come una trottola (InFila con «carta»): un giro e mezzo
+   sempre più lento, oscillano sempre di più, cadono, rimbalzano due volte e si fermano dritte. Tutti i passaggi
    hanno le stesse funzioni, così i giri restano interi; la velocità è nei valori, quindi tra un passaggio e l'altro
    il moto è uniforme, tranne nella caduta e nei rimbalzi */
 [data-carta][data-fila="attesa"] { opacity: 0; }
-[data-carta][data-fila="acceso"] { animation: carta-trottola 2.2s linear both; }
+[data-carta][data-fila="acceso"] { animation: carta-trottola 1.8s linear both; }
 @keyframes carta-trottola {
-  0% { opacity: 0; transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-1440deg) rotateZ(0deg) scale(0.96); }
+  0% { opacity: 0; transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-540deg) rotateZ(0deg) scale(0.96); }
   8% { opacity: 1; }
-  20% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-880deg) rotateZ(3deg) scale(0.97); }
-  35% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-480deg) rotateZ(-5deg) scale(0.98); }
-  50% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-180deg) rotateZ(8deg) scale(0.99); }
-  60% { transform: perspective(1200px) translateY(-24px) rotateX(10deg) rotateY(-30deg) rotateZ(-11deg) scale(1); animation-timing-function: ease-in; }
+  20% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-330deg) rotateZ(3deg) scale(0.97); }
+  35% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-180deg) rotateZ(-5deg) scale(0.98); }
+  50% { transform: perspective(1200px) translateY(-28px) rotateX(0deg) rotateY(-70deg) rotateZ(8deg) scale(0.99); }
+  60% { transform: perspective(1200px) translateY(-24px) rotateX(10deg) rotateY(-12deg) rotateZ(-11deg) scale(1); animation-timing-function: ease-in; }
   68% { transform: perspective(1200px) translateY(0px) rotateX(26deg) rotateY(0deg) rotateZ(4deg) scale(1); animation-timing-function: ease-out; }
   77% { transform: perspective(1200px) translateY(-16px) rotateX(-8deg) rotateY(0deg) rotateZ(-2deg) scale(1); animation-timing-function: ease-in; }
   85% { transform: perspective(1200px) translateY(0px) rotateX(9deg) rotateY(0deg) rotateZ(1deg) scale(1); animation-timing-function: ease-out; }
@@ -196,11 +196,14 @@ main { overflow-x: clip; }
   height: calc(100vh - 96px);
   height: calc(100svh - 96px);
 }
+/* Sul telefono in basso resta lo spazio per l'indicazione «Scorri per andare avanti» (MappaProcesso) */
+.mappa-fissa { padding-bottom: 64px; }
 .mappa-svg {
-  max-height: calc(100vh - 280px);
-  max-height: calc(100svh - 280px);
+  max-height: calc(100vh - 344px);
+  max-height: calc(100svh - 344px);
 }
 @media (min-width: 768px) {
+  .mappa-fissa { padding-bottom: 72px; }
   .mappa-svg { max-height: 60vh; }
 }
 

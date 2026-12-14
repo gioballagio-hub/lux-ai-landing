@@ -105,6 +105,8 @@ const MappaProcesso: React.FC = () => {
   // «fermo» com'è nell'HTML; «attesa» box nascosti finché la mappa non entra nello schermo; «via» compaiono in fila
   const [entrata, setEntrata] = useState<'fermo' | 'attesa' | 'via'>('fermo');
   const [d, setD] = useState<Disposizione>(ORIZZONTALE);
+  // vero mentre la mappa è ferma sullo schermo: lì compare l'indicazione «Scorri per andare avanti»
+  const [ferma, setFerma] = useState(false);
 
   useEffect(() => {
     const el = disegno.current;
@@ -131,6 +133,10 @@ const MappaProcesso: React.FC = () => {
       const p = corsa > 0 ? Math.min(1, Math.max(0, -r.top / corsa)) : 0;
       const f = Math.min(3, Math.floor(p * 4));
       setStato((s) => (s.fase === f ? s : { fase: f, avanti: f > s.fase }));
+      // avanzamento continuo (da 0 a 1) per le linee e la barra: si vede che scorrendo si va avanti anche dentro una fase
+      el.style.setProperty('--mappa-avanzamento', p.toFixed(4));
+      const ora = r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight;
+      setFerma((x) => (x === ora ? x : ora));
     };
     scorri();
     window.addEventListener('scroll', scorri, { passive: true });
@@ -162,6 +168,16 @@ const MappaProcesso: React.FC = () => {
     <>
     <Titolo className="md:hidden mt-24" />
     <div ref={blocco} className="relative mt-2 md:mt-24" style={{ height: '260vh' }}>
+      {/* Indicazione ben visibile in basso, su telefono e computer, mentre la mappa è ferma: dice di scorrere, a che
+          passo si è, e la barra d'oro si riempie man mano che si scorre. Sparisce all'ultimo passo */}
+      <div aria-hidden="true" className={`fixed left-1/2 -translate-x-1/2 bottom-5 z-40 transition-opacity duration-300 ${ferma && fase < 3 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+        <div className="relative overflow-hidden flex items-center gap-2 pl-4 pr-5 py-2.5 rounded-full border border-[#D4AF37]/70 bg-[#0a0a0a] text-white font-bold text-sm md:text-base whitespace-nowrap shadow-[0_8px_30px_rgba(0,0,0,0.6)]">
+          <ChevronDown size={20} className="text-[#D4AF37] animate-bounce" />
+          Scorri per andare avanti
+          <span className="text-[#D4AF37] tabular-nums">{fase + 1}/4</span>
+          <span className="absolute left-0 bottom-0 h-[3px] bg-[#D4AF37]" style={{ width: 'calc(var(--mappa-avanzamento, 0) * 100%)' }} />
+        </div>
+      </div>
       <div className="mappa-fissa sticky top-[84px] flex flex-col justify-center py-4">
         <Titolo className="hidden md:block mb-8" />
 
@@ -169,7 +185,7 @@ const MappaProcesso: React.FC = () => {
         <div className="md:hidden mb-4">
           <div className="relative flex justify-between px-2">
             <div className="absolute left-4 right-4 top-[11px] h-0.5 bg-white/15">
-              <div className="h-full bg-[#D4AF37] transition-[width] duration-500" style={{ width: `${(fase / 3) * 100}%` }} />
+              <div className="h-full bg-[#D4AF37] transition-[width] duration-150" style={{ width: 'calc(min(1, var(--mappa-avanzamento, 0) * 4 / 3) * 100%)' }} />
             </div>
             {FASI.map((f, i) => (
               <button key={f.nome} onClick={() => vaiA(i)} className="relative flex flex-col items-center gap-1.5 w-16" aria-label={`Passo ${i + 1}: ${f.nome}`}>
@@ -184,7 +200,7 @@ const MappaProcesso: React.FC = () => {
           {/* Computer: i quattro passi in colonna; il pallino scende mentre si scorre */}
           <ol className="hidden md:block md:col-span-4 lg:col-span-3 relative" aria-label="Passi della mappa">
             <div className="absolute left-[11px] top-3 bottom-3 w-0.5 bg-white/15">
-              <div className="w-full bg-[#D4AF37] transition-[height] duration-500" style={{ height: `${(fase / 3) * 100}%` }} />
+              <div className="w-full bg-[#D4AF37] transition-[height] duration-150" style={{ height: 'calc(min(1, var(--mappa-avanzamento, 0) * 4 / 3) * 100%)' }} />
             </div>
             {FASI.map((f, i) => (
               <li key={f.nome} className="relative pl-10 pb-7 last:pb-0">
@@ -195,9 +211,6 @@ const MappaProcesso: React.FC = () => {
                 </button>
               </li>
             ))}
-            <li className={`pl-10 pt-6 text-sm text-gray-400 flex items-center gap-2 transition-opacity ${fase < 3 ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true">
-              <ChevronDown size={16} className="text-[#D4AF37] animate-bounce" /> Scorri per andare avanti
-            </li>
           </ol>
 
           <div className="md:col-span-8 lg:col-span-9">
