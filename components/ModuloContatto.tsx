@@ -12,8 +12,8 @@ const BISOGNI = [
   'Un programma su misura',
   'Mappatura dei processi',
   'Formazione AI in azienda',
-  'Memoria dell\'azienda',
-  'Calcoli e controlli automatici',
+  'Company Brain (cervello dell\'azienda)',
+  'Report e ordini automatici',
   'Non lo so ancora',
 ];
 

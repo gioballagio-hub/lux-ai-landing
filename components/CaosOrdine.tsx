@@ -19,7 +19,7 @@ const FILI_CAOS: [number, number][] = [
   [4, 8], [4, 12], [4, 6], [5, 9], [5, 11], [6, 10], [6, 13], [7, 8], [7, 10], [7, 3], [1, 6], [2, 12], [9, 12], [0, 4],
 ];
 
-// Con il programma i pallini, già in fila, si accendono uno al secondo; la freccia verso il successivo si disegna
+// Dopo, i pallini, già in fila, si accendono uno al secondo; la freccia verso il successivo si disegna
 // appena prima che si accenda (secondi dal passaggio all'ordine)
 const accende = (i: number) => 1.2 + i;
 
@@ -63,9 +63,9 @@ const CaosOrdine: React.FC = () => {
   return (
     <div ref={ref} className="max-w-5xl mx-auto">
       <div className="flex justify-center mb-5">
-        <div className="inline-flex p-1 rounded-lg border border-white/15" role="tablist" aria-label="Prima o con il programma">
+        <div className="inline-flex p-1 rounded-lg border border-white/15" role="tablist" aria-label="Prima o dopo">
           <button role="tab" aria-selected={!ordine} onClick={() => scegli(false)} className={`px-4 py-2 rounded-md text-sm font-bold transition-colors ${!ordine ? 'bg-white text-black' : 'text-gray-300'}`}>Prima</button>
-          <button role="tab" aria-selected={ordine} onClick={() => scegli(true)} className={`px-4 py-2 rounded-md text-sm font-bold transition-colors ${ordine ? 'bg-[#D4AF37] text-black' : 'text-gray-300'}`}>Con il programma</button>
+          <button role="tab" aria-selected={ordine} onClick={() => scegli(true)} className={`px-4 py-2 rounded-md text-sm font-bold transition-colors ${ordine ? 'bg-[#D4AF37] text-black' : 'text-gray-300'}`}>Dopo</button>
         </div>
       </div>
 
@@ -75,7 +75,7 @@ const CaosOrdine: React.FC = () => {
           className="caos w-full block"
           role="img"
           aria-label={ordine
-            ? `Con il programma: i passaggi in fila, ${PASSI.join(', ')}; Excel, post-it e messaggi non servono più.`
+            ? `Dopo: i passaggi in fila, ${PASSI.join(', ')}; Excel, post-it e messaggi non servono più.`
             : 'Prima: una rete di informazioni aggrovigliata, con il processo mescolato a Excel, post-it, WhatsApp, mail, telefono e cose che sa solo una persona.'}
         >
           <defs>
@@ -157,7 +157,7 @@ const CaosOrdine: React.FC = () => {
 
       <p className="mt-5 text-center text-white text-lg min-h-[3.5rem]" aria-live="polite">
         {ordine
-          ? 'Le regole sono scritte e i passaggi sono in fila. A ricordare ci pensa il programma: si lavora meglio, e con più calma.'
+          ? 'Le regole sono scritte e i passaggi sono in fila: nessuno deve ricordarsi tutto a memoria, e si lavora meglio, con più calma.'
           : 'Le informazioni sono sparse tra persone, file e messaggi, e ognuno le collega a modo suo.'}
       </p>
     </div>

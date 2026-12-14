@@ -10,17 +10,29 @@ const DOMANDE: { d: string; r: React.ReactNode; aperta?: boolean }[] = [
     r: (
       <ul className="space-y-2 list-disc pl-5">
         <li>Per chi cerca un programma pronto da installare domani.</li>
-        <li>Per chi riceve poche richieste al mese: il tempo risparmiato non ripagherebbe il programma.</li>
+        <li>Per chi cerca un programma ma riceve poche richieste al mese: il tempo risparmiato non lo ripagherebbe.</li>
       </ul>
     ),
   },
   {
+    d: 'Mi proponete sempre un software?',
+    r: 'No. Prima mappiamo il processo e lo semplifichiamo. Se basta riorganizzare il lavoro o formare il team sull\'AI, ci fermiamo lì. Il programma su misura lo proponiamo solo quando il tempo che fa risparmiare vale più di quanto costa.',
+  },
+  {
+    d: 'Posso fermarmi dopo la mappatura?',
+    r: 'Sì. Ogni servizio si può chiedere anche da solo. Dopo la mappatura ricevi per iscritto come lavorate oggi e cosa conviene cambiare: puoi metterlo in pratica per conto tuo o andare avanti con noi.',
+  },
+  {
     d: 'Cosa serve dalla mia azienda?',
-    r: 'Qualche ora di chi fa il lavoro, per mappare e provare, e una persona di riferimento mentre costruiamo il programma.',
+    r: 'Qualche ora di chi fa il lavoro, per mappare e provare. Se costruiamo un programma, anche una persona di riferimento.',
   },
   {
     d: 'Devo cambiare gestionale?',
     r: 'Di solito no. Il programma lavora accanto a quello che hai già.',
+  },
+  {
+    d: 'Dove stanno i miei dati?',
+    r: 'Lo decidiamo insieme durante la consulenza, in base a cosa serve e a quanto sono riservati. Si possono realizzare anche soluzioni con i dati in locale, sui server della tua azienda.',
   },
   {
     d: 'Quanto tempo serve?',
@@ -31,7 +43,7 @@ const DOMANDE: { d: string; r: React.ReactNode; aperta?: boolean }[] = [
     r: 'Lo definiamo dopo la chiamata, quando il problema è chiaro: una proposta divisa in parti, ognuna con tempi e costo.',
   },
   {
-    d: 'Una volta acceso, fa tutto da solo?',
+    d: 'Un programma, una volta acceso, fa tutto da solo?',
     r: 'No. Serve un periodo di avvio, cioè il tempo in cui le tue persone imparano a usarlo e noi lo sistemiamo sui casi veri.',
   },
 ];
@@ -50,6 +62,9 @@ const Domande: React.FC = () => (
             <div className="pb-6 -mt-1 testo text-lg">{q.r}</div>
           </details>
         ))}
+        <p className="pt-8 text-center text-gray-400">
+          Devi convincere il titolare o un socio? <a href="/in-breve/" className="text-white underline decoration-[#D4AF37] underline-offset-4 hover:text-[#D4AF37]">Mandagli AIXUM in una pagina.</a>
+        </p>
       </div>
     </div>
   </section>

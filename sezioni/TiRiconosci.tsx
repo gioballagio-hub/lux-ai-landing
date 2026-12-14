@@ -2,16 +2,20 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { Intestazione, PulsanteChiamata } from '../components/comuni';
 import { giaVisibile, inScena } from '../components/scorrimento';
+import { ALTRI, PRINCIPALE, nomeServizio } from './Servizi';
+import Calcolatore from '../components/Calcolatore';
 
-// I sintomi che il cliente vive già, anche se non li chiama problema
-const SINTOMI = [
-  'Gli ordini arrivano al telefono, su WhatsApp e per mail.',
-  'Le stesse domande arrivano ogni giorno, e qualcuno deve rispondere.',
-  'Listini e sconti si mandano a mano, un cliente alla volta.',
-  'Se manca una persona, nessuno sa a che punto sono gli ordini.',
-  'Qualche reso nasce da un messaggio letto male o da una chiamata dimenticata.',
-  'Alcune cose si fanno su Excel perché il gestionale non le prevede.',
+// I sintomi che il cliente vive già, anche se non li chiama problema: uno per tipo di problema, ognuno con il
+// servizio di «Cosa facciamo» che lo affronta (l'id della sua scheda)
+const SINTOMI: { testo: string; servizio: string }[] = [
+  { testo: 'Passi ore su attività che si ripetono uguali ogni settimana.', servizio: 'servizio-report' },
+  { testo: 'C\'è un passaggio dove il lavoro si ferma sempre, e nessuno sa bene perché.', servizio: 'servizio-mappatura' },
+  { testo: 'Se manca una persona, nessuno sa a che punto sono le cose.', servizio: 'servizio-memoria' },
+  { testo: 'I clienti chiamano per chiedere prezzi, disponibilità e tempi.', servizio: 'servizio-rete' },
+  { testo: 'I conti e i riepiloghi si fanno a mano, su Excel.', servizio: 'servizio-report' },
+  { testo: 'Il team ha sentito parlare dell\'AI, ma non sa come usarla nel suo lavoro.', servizio: 'servizio-formazione' },
 ];
+const SERVIZI = [PRINCIPALE, ...ALTRI];
 
 // Le frasi di chi tiene tutto in testa arrivano come messaggi in chat: prima i tre puntini di chi sta scrivendo,
 // poi il fumetto. Nell'HTML preparato in anticipo i messaggi sono già visibili; si nascondono solo se sono ancora
@@ -39,10 +43,10 @@ const Chat: React.FC = () => {
 };
 
 const esito = (n: number) => {
-  if (n === 0) return 'Spunta quello che succede anche da te. Le risposte restano sul tuo schermo.';
-  if (n === 1) return 'Ne hai spuntata una. Spesso basta mettere ordine nel processo, anche senza software nuovo.';
-  if (n === 2) return 'Ne hai spuntate due. Spesso basta mettere ordine nel processo, anche senza software nuovo.';
-  return `Ne hai spuntate ${n}. Capita quando l'azienda cresce più in fretta della sua organizzazione. Parliamone.`;
+  if (n === 0) return '';
+  if (n === 1) return 'Ne hai spuntata una. Spesso basta rivedere il processo, prima ancora di qualsiasi strumento.';
+  if (n === 2) return 'Ne hai spuntate due. Spesso basta rivedere il processo, prima ancora di qualsiasi strumento.';
+  return `Ne hai spuntate ${n}. Problemi diversi ma collegati: si parte da quello che pesa di più e si guarda tutto il processo. Parliamone.`;
 };
 
 const TiRiconosci: React.FC = () => {
@@ -55,6 +59,9 @@ const TiRiconosci: React.FC = () => {
     });
   };
   const n = spuntati.size;
+  // i servizi che rispondono ai sintomi spuntati, senza ripetizioni e nell'ordine di «Cosa facciamo»
+  const scelti = new Set([...spuntati].map((i) => SINTOMI[i].servizio));
+  const utili = SERVIZI.filter((s) => scelti.has(s.id));
 
   return (
     <section className="py-24 md:py-32 px-6 bg-[#0e0e0e] border-t border-white/5" id="ti-riconosci">
@@ -62,11 +69,11 @@ const TiRiconosci: React.FC = () => {
         <Intestazione
           titolo="Ti riconosci?"
           mezzo={<Chat />}
-          sotto="Se tutto passa da una o due persone, basta una telefonata lunga e il resto aspetta."
+          sotto="Spunta quello che succede anche da te. Le risposte restano sul tuo schermo."
         />
         <div className="max-w-3xl mx-auto">
           <div className="grid sm:grid-cols-2 gap-3">
-            {SINTOMI.map((s, i) => {
+            {SINTOMI.map(({ testo: s }, i) => {
               const attivo = spuntati.has(i);
               return (
                 <button
@@ -87,9 +94,22 @@ const TiRiconosci: React.FC = () => {
 
           <div className="mt-8 text-center min-h-[6rem]" aria-live="polite">
             <p data-vivo="" className={n >= 3 ? 'text-white text-lg max-w-2xl mx-auto' : 'text-gray-400'}>{esito(n)}</p>
+            {utili.length > 0 && (
+              <p data-vivo="" className="mt-3 text-gray-400">
+                Cosa può aiutarti:{' '}
+                {utili.map((s, k) => (
+                  <React.Fragment key={s.id}>
+                    {k > 0 && ' · '}
+                    <a href={`#${s.id}`} className="font-bold text-[#D4AF37] hover:text-white transition-colors">{nomeServizio(s)}</a>
+                  </React.Fragment>
+                ))}
+              </p>
+            )}
             {n >= 3 && <PulsanteChiamata className="mt-5" />}
           </div>
         </div>
+
+        <Calcolatore />
       </div>
     </section>
   );

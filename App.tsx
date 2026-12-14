@@ -5,6 +5,7 @@ import Piede from './sezioni/Piede';
 import Home from './pagine/Home';
 import CasoPortale from './pagine/CasoPortale';
 import Metodo from './pagine/Metodo';
+import InBreve from './pagine/InBreve';
 import Privacy from './pagine/Privacy';
 import NonTrovata from './pagine/NonTrovata';
 import VideoModal from './components/VideoModal';
@@ -15,7 +16,7 @@ import { GA_ID, attivaAnalisi, disattivaAnalisi, evento } from './components/ana
 const leggi = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const scrivi = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* scelta valida solo per questa visita */ } };
 
-export type Pagina = 'home' | 'caso' | 'metodo' | 'privacy' | 'nontrovata';
+export type Pagina = 'home' | 'caso' | 'metodo' | 'inbreve' | 'privacy' | 'nontrovata';
 type Consenso = 'loading' | 'pending' | 'accepted' | 'rejected' | 'custom';
 
 const App: React.FC<{ pagina: Pagina }> = ({ pagina }) => {
@@ -82,6 +83,7 @@ const App: React.FC<{ pagina: Pagina }> = ({ pagina }) => {
       <main>
         {pagina === 'caso' ? <CasoPortale onVideo={apriVideo} />
           : pagina === 'metodo' ? <Metodo onVideo={apriVideo} />
+          : pagina === 'inbreve' ? <InBreve />
           : pagina === 'privacy' ? <Privacy />
           : pagina === 'nontrovata' ? <NonTrovata />
           : <Home onVideo={apriVideo} />}

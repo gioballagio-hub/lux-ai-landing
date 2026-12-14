@@ -17,7 +17,7 @@ const VOCI: { href: string; testo: string; pagina?: Pagina }[] = [
 // Nelle pagine a parte c'è anche il tasto per tornare al sito, sempre visibile; nella pagina del caso il bordo è d'oro.
 const Menu: React.FC<{ pagina: Pagina }> = ({ pagina }) => {
   const [aperto, setAperto] = useState(false);
-  const aParte = pagina === 'caso' || pagina === 'metodo';
+  const aParte = pagina === 'caso' || pagina === 'metodo' || pagina === 'inbreve';
 
   // il menu aperto si chiude con Esc
   useEffect(() => {
