@@ -6,6 +6,7 @@ const pagine = [
   ['dist/index.html', 'home'],
   ['dist/caso-portale/index.html', 'caso'],
   ['dist/metodo/index.html', 'metodo'],
+  ['dist/in-breve/index.html', 'inbreve'],
   ['dist/privacy/index.html', 'privacy'],
   ['dist/404.html', 'nontrovata'],
 ];

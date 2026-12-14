@@ -30,7 +30,7 @@ const Metodo: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
     <section id="metodo-contatti" className="py-24 md:py-32 px-6 border-t border-white/5">
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="font-display font-extrabold text-4xl md:text-5xl mb-6">Hai voglia di approfondire?</h2>
-        <p className="testo text-lg mb-10">Raccontaci come lavorate oggi. 15 minuti al telefono, gratis.</p>
+        <p className="testo text-lg mb-10">Raccontaci come lavorate oggi o di cosa avete bisogno. 15 minuti al telefono, gratis.</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <PulsanteChiamata />
           <button onClick={onVideo} className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl border border-white/20 font-bold hover:border-[#D4AF37] transition-colors">

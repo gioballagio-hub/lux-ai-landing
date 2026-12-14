@@ -62,16 +62,16 @@ const Apertura: React.FC<{ onVideo: () => void }> = ({ onVideo }) => {
 
     {/* Tutto centrato, il video sotto, grande */}
     <div className="relative max-w-4xl mx-auto text-center">
-      <p className="text-gray-400 text-base mb-5">AIXUM · Software su misura per PMI</p>
+      <p className="text-gray-400 text-base mb-5">AIXUM · Processi e AI per le PMI</p>
       <h1 className="font-display font-extrabold leading-[1.05] text-5xl sm:text-6xl md:text-7xl mb-8">
-        <ParoleCheCadono testo="Prima il processo," /><br />
-        <span className="text-[#D4AF37]"><ParoleCheCadono testo="poi il software." da={3} /></span>
+        <ParoleCheCadono testo="Prima il processo." /><br />
+        <span className="text-[#D4AF37]"><ParoleCheCadono testo="Poi l'AI." da={3} /></span>
       </h1>
       {/* compare parola per parola mentre il titolo finisce di cadere; data-no-compare: ha già il suo effetto */}
       <p data-no-compare="" className="testo text-lg md:text-xl max-w-2xl mx-auto mb-10">
-        <ParoleCheCompaiono inizio={1.2} testo="Mappiamo i processi della tua azienda," />{' '}
-        <Evidenzia><ParoleCheCompaiono inizio={1.2} da={6} testo="togliamo i passaggi inutili" /></Evidenzia>{' '}
-        <ParoleCheCompaiono inizio={1.2} da={10} testo="e li automatizziamo con un programma fatto su misura: un portale dove i clienti ordinano da soli, ordini e magazzino in un posto solo, il sapere di poche persone messo per iscritto." />
+        <ParoleCheCompaiono inizio={1.2} testo="Mappiamo come lavora la tua azienda e" />{' '}
+        <Evidenzia><ParoleCheCompaiono inizio={1.2} da={7} testo="togliamo i passaggi inutili." /></Evidenzia>{' '}
+        <ParoleCheCompaiono inizio={1.2} da={11} testo="Poi portiamo l'AI dove fa risparmiare davvero: un team che la sa usare, procedure che tutti trovano, riepiloghi senza Excel, portali dove i clienti ordinano da soli." />
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center mb-4">
         <PulsanteChiamata />
@@ -84,7 +84,7 @@ const Apertura: React.FC<{ onVideo: () => void }> = ({ onVideo }) => {
         <img src="/giovanni-ballardin-piccola.jpg" alt="" className="w-10 h-10 rounded-full object-cover object-top border border-white/20" />
         <p className="text-sm text-gray-400 text-left leading-snug">
           <span className="text-white font-medium">Giovanni Ballardin</span><br />
-          Ingegnere gestionale, fondatore di AIXUM
+          Fondatore di AIXUM, laureato in ingegneria gestionale
         </p>
       </div>
     </div>

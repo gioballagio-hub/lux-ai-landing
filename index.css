@@ -175,6 +175,8 @@ main { overflow-x: clip; }
 
 
 @keyframes in-fila-entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* Viste della ricostruzione del portale: ognuna entra salendo appena */
+.vista-entra { animation: in-fila-entra 0.5s ease both; }
 .luce, .onda { position: relative; }
 [data-fila="attesa"] .luce, [data-fila="attesa"] .luce-piena { border-color: rgba(255, 255, 255, 0.25); color: #e5e5e5; background-color: transparent; }
 [data-fila="acceso"] .luce { animation: luce-accendi 0.5s ease 0.45s both; }
@@ -228,3 +230,25 @@ main { overflow-x: clip; }
 }
 
 /* Le animazioni partono per tutti, anche con «Riduci movimento» attivo sul telefono */
+
+/* Chat d'esempio con due lati: chi chiede a destra (bordo d'oro), chi risponde a sinistra */
+.chat-destra { align-self: flex-end; }
+.chat-destra .chat-scrive { left: auto; right: 0; border-radius: 1.1rem 1.1rem 0.3rem 1.1rem; }
+.chat-destra .chat-fumetto { border-radius: 1.1rem 1.1rem 0.3rem 1.1rem; border-color: rgba(212, 175, 55, 0.45); }
+[data-chat="acceso"] .chat-destra .chat-fumetto { transform-origin: right bottom; }
+
+/* Stampa (pagina «AIXUM in breve»): niente menu, piè di pagina e pulsanti; testo nero su bianco */
+@media print {
+  @page { margin: 12mm; }
+  header, footer, .no-stampa { display: none !important; }
+  .min-h-screen { min-height: 0 !important; }
+  html, body { background: #fff !important; }
+  .pagina-breve { padding: 0 !important; font-size: 9pt; line-height: 1.35; }
+  .pagina-breve, .pagina-breve * { color: #000 !important; }
+  .pagina-breve .testo, .pagina-breve li { font-size: 9pt !important; line-height: 1.35 !important; }
+  .pagina-breve h1 { font-size: 18pt !important; margin-bottom: 2pt !important; }
+  .pagina-breve h2 { font-size: 11pt !important; line-height: 1.2 !important; margin-top: 9pt !important; margin-bottom: 3pt !important; }
+  .pagina-breve p, .pagina-breve ul, .pagina-breve ol { margin-top: 2pt !important; margin-bottom: 2pt !important; }
+  .pagina-breve li { margin-top: 1pt !important; }
+  .pagina-breve a { text-decoration: none !important; }
+}
