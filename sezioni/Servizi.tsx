@@ -158,7 +158,7 @@ const SchedaGrande: React.FC<{ s: Servizio; prenota: Prenota; className?: string
           <p className="font-bold text-white mb-4">{s.chat ? 'Altre domande, per esempio:' : 'Per esempio:'}</p>
           <ul className="w-fit mx-auto space-y-2 text-left text-gray-300">
             {s.esempi.map((e) => (
-              <li key={e} className="flex gap-3"><span className="text-[#D4AF37] font-bold" aria-hidden="true">·</span>{e}</li>
+              <li key={e} className="flex gap-3"><span className="mt-2.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[#D4AF37]" aria-hidden="true" />{e}</li>
             ))}
           </ul>
         </div>

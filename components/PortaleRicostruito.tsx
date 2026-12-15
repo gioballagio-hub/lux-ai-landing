@@ -23,7 +23,7 @@ const Disponibile: React.FC<{ si: boolean; testo: string }> = ({ si, testo }) =>
 
 const PRODOTTI = [
   { icona: Package, nome: 'Kit rialzo sospensioni 2,5"', codice: 'SO-24170', listino: 489, prezzo: 391.2, si: true, disp: 'A magazzino', promo: false },
-  { icona: Disc, nome: 'Cerchio in lega 17x9, nero opaco', codice: 'CE-17905', listino: 245, prezzo: 208.25, si: false, disp: 'Su ordine · 12-15 gg', promo: false },
+  { icona: Disc, nome: 'Cerchio in lega 17x9, nero opaco', codice: 'CE-17905', listino: 245, prezzo: 208.25, si: false, disp: 'Su ordine, 12-15 gg', promo: false },
   { icona: Droplet, nome: 'Olio motore sintetico 5W-30, 5 l', codice: 'LU-05300', listino: 64.9, prezzo: 51.92, si: true, disp: 'A magazzino', promo: true },
 ];
 
@@ -67,7 +67,7 @@ const Carrello: React.FC = () => (
       {PRODOTTI.slice(0, 2).map((p, i) => (
         <div key={p.codice} className="flex items-center gap-3 py-2.5 border-b border-gray-200 text-[13px]">
           <span className="w-9 h-9 shrink-0 rounded bg-gray-100 flex items-center justify-center"><p.icona size={18} className="text-gray-400" /></span>
-          <span className="flex-1 min-w-0"><b className="block truncate">{p.nome}</b><span className="text-[11px] text-gray-500">{p.codice} · quantità {i === 0 ? 1 : 4}</span></span>
+          <span className="flex-1 min-w-0"><b className="block truncate">{p.nome}</b><span className="text-[11px] text-gray-500">{p.codice}, quantità {i === 0 ? 1 : 4}</span></span>
           <b className="whitespace-nowrap">{euro(p.prezzo * (i === 0 ? 1 : 4))}</b>
         </div>
       ))}
@@ -88,7 +88,7 @@ const STATI = ['Ricevuto', 'Confermato', 'In preparazione', 'Spedito'];
 const Ordine: React.FC = () => (
   <div className="p-3 md:p-5 text-[13px]">
     <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-      <p><b className="text-[15px]">Ordine 1042</b> <span className="text-gray-500">· 2 articoli</span></p>
+      <p><b className="text-[15px]">Ordine 1042</b> <span className="text-gray-500">(2 articoli)</span></p>
       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-gray-300 font-bold text-[12px]"><RotateCcw size={13} /> Riordina</span>
     </div>
     <div className="grid grid-cols-4 gap-1.5 mb-5">
@@ -106,7 +106,7 @@ const Ordine: React.FC = () => (
     ].map(([n, s, d, ok]) => (
       <div key={n as string} className="flex items-center gap-3 py-2 border-b border-gray-200">
         <Truck size={16} className={ok ? 'text-emerald-700' : 'text-amber-700'} />
-        <span className="flex-1"><b>{n}</b> · {s}<span className="block text-[11px] text-gray-500">{d}</span></span>
+        <span className="flex-1"><b>{n}</b>, {s}<span className="block text-[11px] text-gray-500">{d}</span></span>
       </div>
     ))}
     <p className="mt-4 inline-flex items-center gap-2 text-gray-600"><FileText size={15} /> Fattura in PDF, da scaricare quando serve</p>

@@ -62,7 +62,7 @@ const Apertura: React.FC<{ onVideo: () => void }> = ({ onVideo }) => {
 
     {/* Tutto centrato, il video sotto, grande */}
     <div className="relative max-w-4xl mx-auto text-center">
-      <p className="text-gray-400 text-base mb-5">AIXUM · Processi e AI per le PMI</p>
+      <p className="text-gray-400 text-base mb-5">Processi e AI per le PMI</p>
       <h1 className="font-display font-extrabold leading-[1.05] text-5xl sm:text-6xl md:text-7xl mb-8">
         <ParoleCheCadono testo="Prima il processo." /><br />
         <span className="text-[#D4AF37]"><ParoleCheCadono testo="Poi l'AI." da={3} /></span>
@@ -93,7 +93,7 @@ const Apertura: React.FC<{ onVideo: () => void }> = ({ onVideo }) => {
       <button
         onClick={onVideo}
         className="group relative block w-full aspect-video rounded-2xl overflow-hidden border border-white/15"
-        aria-label="Guarda la presentazione di AIXUM (2 minuti)"
+        aria-label="Guarda la presentazione di AIXUM (2 minuti e mezzo)"
       >
         <img src="/video/copertina.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
         <span className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors" />
@@ -103,7 +103,7 @@ const Apertura: React.FC<{ onVideo: () => void }> = ({ onVideo }) => {
           </span>
         </span>
       </button>
-      <p className="mt-3 text-sm text-gray-400 text-center">La presentazione in 2 minuti, con sottotitoli</p>
+      <p className="mt-3 text-sm text-gray-400 text-center">La presentazione in 2 minuti e mezzo, con sottotitoli</p>
     </div>
   </section>
   );

@@ -99,7 +99,7 @@ const TiRiconosci: React.FC = () => {
                 Cosa può aiutarti:{' '}
                 {utili.map((s, k) => (
                   <React.Fragment key={s.id}>
-                    {k > 0 && ' · '}
+                    {k > 0 && ', '}
                     <a href={`#${s.id}`} className="font-bold text-[#D4AF37] hover:text-white transition-colors">{nomeServizio(s)}</a>
                   </React.Fragment>
                 ))}

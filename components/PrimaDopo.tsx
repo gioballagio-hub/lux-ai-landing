@@ -15,7 +15,7 @@ const Prima: React.FC = () => (
       ['Cliente B', 'Che sconto ho su questi?', '11:21'],
     ].map(([chi, testo, ora], i) => (
       <div key={i} className={`max-w-[46%] rounded-2xl px-4 py-2 bg-[#222] ${i % 2 ? 'ml-6' : ''}`}>
-        <p className="text-[11px] text-gray-400">{chi} · {ora}</p>
+        <p className="text-[11px] text-gray-400">{chi}, {ora}</p>
         <p className="text-gray-100">{testo}</p>
       </div>
     ))}
