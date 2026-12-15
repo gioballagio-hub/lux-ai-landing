@@ -99,7 +99,7 @@ const CasoPortale: React.FC<{ onVideo: () => void }> = ({ onVideo }) => (
     <div className="mt-[72px] gold-gradient text-black">
       <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
         <p className="font-display font-extrabold uppercase tracking-[0.18em] text-xs md:text-sm">
-          Caso studio · Magnus<span className="hidden sm:inline"> · Portale B2B</span>
+          Caso studio: Magnus<span className="hidden sm:inline">, portale B2B</span>
         </p>
         <a href="/" className="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border-2 border-black/80 text-sm font-bold whitespace-nowrap hover:bg-black hover:text-[#D4AF37] transition-colors">
           <ArrowLeft size={16} /> Torna al sito

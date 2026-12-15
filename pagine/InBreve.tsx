@@ -14,7 +14,7 @@ const Titolo: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const InBreve: React.FC = () => (
   <section className="pagina-breve pt-36 md:pt-44 pb-24 px-6" data-no-compare="">
     <div className="max-w-3xl mx-auto">
-      <p className="text-gray-400 mb-3">AIXUM · Processi e AI per le PMI · aixum.it</p>
+      <p className="text-gray-400 mb-3">AIXUM: processi e AI per le PMI, aixum.it</p>
       <h1 className="font-display font-extrabold text-4xl md:text-5xl leading-tight mb-4">AIXUM in breve</h1>
       <p className="testo text-lg">Una pagina da inoltrare o stampare, per chi deve decidere insieme ad altri.</p>
       <button
@@ -79,7 +79,7 @@ const InBreve: React.FC = () => (
         possiamo esservi utili.
       </p>
       <p className="testo mt-3">
-        Per prenotare: <a href={CALENDAR_URL} className="text-white underline decoration-[#D4AF37] underline-offset-4">dal sito aixum.it, pulsante «Prenota una call»</a> · Email: <a href={`mailto:${EMAIL}`} className="text-white underline decoration-[#D4AF37] underline-offset-4">{EMAIL}</a>
+        Per prenotare: <a href={CALENDAR_URL} className="text-white underline decoration-[#D4AF37] underline-offset-4">dal sito aixum.it, pulsante «Prenota una call»</a>. Email: <a href={`mailto:${EMAIL}`} className="text-white underline decoration-[#D4AF37] underline-offset-4">{EMAIL}</a>
       </p>
     </div>
   </section>
