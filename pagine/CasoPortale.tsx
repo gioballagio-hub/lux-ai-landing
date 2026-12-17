@@ -69,7 +69,7 @@ const NUMERI_CLIENTI: VoceNumero[] = [
 
 const NUMERI_AZIENDA: VoceNumero[] = [
   VOCE_VALORE,
-  { cifra: <><Contatore a={407} /> → <Contatore a={616} /> €</>, testo: 'valore medio di un ordine, più 51 per cento' },
+  { cifra: <><Contatore a={409} /> → <Contatore a={576} /> €</>, testo: 'valore medio di un ordine, più 41 per cento' },
   VOCE_RESI,
 ];
 
